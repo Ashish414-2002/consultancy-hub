@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Admission Solution</title>
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.body.classList.add('dark-mode');})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="preloader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.2s ease;
+        }
+        body.light-mode {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        body.dark-mode {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        main {
+            flex: 1;
+        }
+        .faq-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12);
+            overflow: hidden;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        body.dark-mode .faq-container {
+            background: #1e293b;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+        }
+        .faq-header {
+            background: linear-gradient(125deg, #0f2b3d 0%, #1e4a6e 100%);
+            padding: 3rem 2.5rem;
+            color: white;
+            transition: background 0.3s;
+        }
+        body.dark-mode .faq-header {
+            background: linear-gradient(125deg, #0a1a24 0%, #0f2f44 100%);
+        }
+        .faq-content {
+            padding: 2.5rem 2.8rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+        .section h2 {
+            color: #0c4a6e;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid #e0f2fe;
+            letter-spacing: -0.3px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        body.dark-mode .section h2 {
+            color: #7ab7d4;
+            border-bottom-color: #2d4a6e;
+        }
+        .faq-category {
+            margin-bottom: 2rem;
+        }
+        .category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1e4a6e;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        body.dark-mode .category-title {
+            color: #90cdf4;
+        }
+        .category-title i {
+            font-size: 1.4rem;
+            color: #2c7da0;
+        }
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .faq-item {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        body.dark-mode .faq-item {
+            background: #0f172a;
+            border-color: #334155;
+        }
+        .faq-question {
+            width: 100%;
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            transition: background 0.2s;
+        }
+        body.dark-mode .faq-question {
+            color: #e2e8f0;
+        }
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+        body.dark-mode .faq-question:hover {
+            background: #1e293b;
+        }
+        .faq-question span {
+            flex: 1;
+            padding-right: 1rem;
+        }
+        .faq-icon {
+            color: #2c7da0;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        .faq-answer {
+            padding: 0 1.5rem 1.2rem 1.5rem;
+            color: #475569;
+            line-height: 1.65;
+            border-top: 1px solid #e2e8f0;
+            display: none;
+        }
+        body.dark-mode .faq-answer {
+            color: #cbd5e1;
+            border-top-color: #334155;
+        }
+        .faq-answer.active {
+            display: block;
+        }
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .contact-cta {
+            background: #f0f9ff;
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            margin-top: 2rem;
+            transition: background 0.2s;
+        }
+        body.dark-mode .contact-cta {
+            background: #0f2a35;
+        }
+        .contact-cta p {
+            margin-bottom: 1rem;
+            color: #1e4a6e;
+        }
+        body.dark-mode .contact-cta p {
+            color: #90cdf4;
+        }
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1e4a6e;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .btn-contact:hover {
+            background: #2c7da0;
+            transform: translateY(-2px);
+        }
+
+        /* navbar styling */
+        .navbar-wrapper {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0.7rem 0;
+            transition: background 0.3s;
+        }
+        body.dark-mode .navbar-wrapper {
+            background: rgba(15, 23, 42, 0.96);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .navbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .desktop-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+        body.dark-mode .nav-link {
+            color: #e2e8f0;
+        }
+        .nav-link:hover { color: #2c7da0; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        body.dark-mode .btn-outline {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+        .btn-primary {
+            background: #1e4a6e;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .mobile-menu-btn { display: none; }
+        .mobile-nav {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        body.dark-mode .mobile-nav {
+            background: #1e293b;
+            border-top-color: #334155;
+        }
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (max-width: 860px) {
+            .desktop-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+        .hidden { display: none; }
+        .dark-mode-toggle-btn {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1e293b;
+        }
+        body.dark-mode .dark-mode-toggle-btn {
+            background: #334155;
+            color: #facc15;
+        }
+
+        /* footer styles */
+        .footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 3.5rem 0 0 0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-brand img { margin-bottom: 0.8rem; max-width: 130px; }
+        .footer-text { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
+        .footer-heading { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; color: white; position: relative; display: inline-block; }
+        .footer-heading:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 2rem; height: 2px; background: #2c7da0; border-radius: 2px; }
+        .footer-list { list-style: none; padding: 0; margin: 0; }
+        .footer-list li { margin-bottom: 0.6rem; }
+        .footer-link { color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.2s; }
+        .footer-link:hover { color: #3b82f6; transform: translateX(3px); display: inline-block; }
+        .footer-list-item { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.6rem; cursor: default; }
+        .social-icons { display: flex; gap: 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+        .social-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 50%; color: #cbd5e1; transition: all 0.3s; }
+        .social-link:hover { background: #2c7da0; color: white; transform: translateY(-3px); }
+        .footer-copyright { text-align: center; padding: 1.2rem 0; font-size: 0.75rem; color: #64748b; }
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: repeat(2,1fr); gap: 1.8rem; text-align: center; }
+            .footer-brand { grid-column: span 2; text-align: center; }
+            .footer-heading:after { left: 50%; transform: translateX(-50%); }
+            .footer-list { text-align: center; }
+            .social-icons { justify-content: center; }
+        }
+        @media (max-width: 640px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-brand { grid-column: span 1; }
+        }
+        @media (max-width: 768px) {
+            .faq-content {
+                padding: 1.8rem;
+            }
+            .faq-header {
+                padding: 2rem 1.5rem;
+            }
+            .section h2 {
+                font-size: 1.4rem;
+            }
+            .faq-question {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+            .faq-answer {
+                padding: 0 1rem 1rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <!-- Navigation -->
+    <nav class="navbar-wrapper">
+        <div class="navbar-container">
+            <div class="navbar-inner">
+                <div class="logo-area">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="The Admission Solution">
+                </div>
+                <div class="desktop-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html" class="nav-link">About</a>
+                    <a href="index.html" class="nav-link">Colleges</a>
+                    <a href="index.html" class="nav-link">Contact</a>
+                    <button id="darkModeBtn" class="dark-mode-toggle-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="auth-buttons" style="display: flex; gap: 0.6rem;">
+                        <button onclick="showLoginMessage()" class="btn-outline">Login</button>
+                        <button onclick="showRegisterMessage()" class="btn-primary">Register</button>
+                    </div>
+                </div>
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuBtn" class="mobile-toggle text-2xl"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mobile-nav hidden">
+            <div class="mobile-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html" class="nav-link">About</a>
+                <a href="index.html" class="nav-link">Colleges</a>
+                <a href="index.html" class="nav-link">Contact</a>
+                <button id="mobileDarkBtn" class="dark-mode-toggle-btn" style="width: fit-content;"><i class="fas fa-moon"></i> Dark/Light</button>
+                <button onclick="showLoginMessage()" class="btn-outline">Login</button>
+                <button onclick="showRegisterMessage()" class="btn-primary">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FAQs Main Content -->
+    <main class="pt-28 pb-16 px-4">
+        <div class="faq-container">
+            <div class="faq-header">
+                <h1 class="text-3xl md:text-4xl font-extrabold mb-2 tracking-tight">Frequently Asked Questions</h1>
+                <p class="text-lg opacity-95 font-medium">Find answers to common questions about admissions, counseling, and more.</p>
+                <p class="mt-2 flex items-center gap-2"><i class="fas fa-circle-question"></i> Everything you need to know about our services</p>
+            </div>
+            
+            <div class="faq-content">
+                <!-- Category 1: Admission Process -->
+                <div class="faq-category">
+                    <div class="category-title">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Admission Process</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>How do I start the admission process with The Admission Solution?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Simply register on our website or contact us directly. Our counselor will reach out to understand your academic background, interests, and preferences. We'll then guide you through college shortlisting, application filling, and document submission.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Is there any registration fee for your consultation?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Basic consultation and college guidance are completely free. However, premium services like end-to-end application processing, personalized counseling packages, and document verification may have nominal fees, which will be communicated upfront.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Which colleges do you partner with?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                We work with over 25+ reputed colleges across West Bengal, including engineering, management, arts, and science institutions. Contact us for the complete list of our partner colleges.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Counseling & Guidance -->
+                <div class="faq-category">
+                    <div class="category-title">
+                        <i class="fas fa-chalkboard-user"></i>
+                        <span>Counseling & Guidance</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Do you provide career counseling?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Yes! We offer personalized career counseling sessions to help students identify the right course and college based on their strengths, interests, and market trends. Our experienced counselors provide one-on-one guidance.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Can I get help with scholarship applications?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Absolutely. We assist students in finding and applying for relevant scholarships, including merit-based, need-based, and government scholarships. Our team ensures your applications are complete and submitted on time.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Is the counseling session online or offline?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Both options are available. You can visit our office in Barasat, Kolkata, or schedule a video/phone call counseling session as per your convenience.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Documents & Eligibility -->
+                <div class="faq-category">
+                    <div class="category-title">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Documents & Eligibility</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>What documents are required for admission?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Typically, you'll need: 10th & 12th mark sheets, passport-size photographs, ID proof (Aadhar/PAN/Passport), caste certificate (if applicable), and entrance exam scorecards. Our team will guide you based on specific college requirements.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>What is the minimum percentage required for admission?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Eligibility criteria vary by college and course. Generally, a minimum of 50-60% in 12th standard is required for most undergraduate programs. Contact us for course-specific eligibility details.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Do you help with document verification?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Yes, we assist in verifying all documents before submission to ensure they meet college requirements, reducing the chance of rejection due to documentation errors.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: Payments & Refunds -->
+                <div class="faq-category">
+                    <div class="category-title">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Payments & Refunds</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>What is your refund policy?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Consultation fees are generally non-refundable once services have been rendered. However, if we fail to deliver a paid service due to our fault, we offer pro-rata refunds or credits. Please refer to our Terms of Service for complete details.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>What payment methods do you accept?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                We accept online payments via credit/debit cards, UPI, net banking, and bank transfers. Cash payments are accepted at our office with a proper receipt.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: General Questions -->
+                <div class="faq-category">
+                    <div class="category-title">
+                        <i class="fas fa-question-circle"></i>
+                        <span>General Questions</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>How can I contact customer support?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                You can reach us via phone at +91 8918126008, email at ashishmandal47200@gmail.com, or WhatsApp on the same number. Our support team is available Monday to Saturday, 10 AM to 6 PM IST.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Is The Admission Solution a registered company?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                Yes, we are a registered educational consultancy based in Barasat, Kolkata, West Bengal. We follow all legal and ethical guidelines for admission consulting.
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">
+                                <span>Do you guarantee admission to my preferred college?</span>
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                We provide expert guidance and maximize your chances, but final admission decisions rest with the respective colleges based on merit, seat availability, and institutional policies. We never guarantee admission to any specific college.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact CTA -->
+                <div class="contact-cta">
+                    <p><i class="fas fa-headset mr-2"></i> Still have questions? We're here to help!</p>
+                    <a href="#" class="btn-contact" onclick="showContactAlert()">
+                        <i class="fas fa-envelope"></i> Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="Logo">
+                    <p class="footer-text">Trusted admission partner for students across West Bengal. Transparency, integrity, and student-first approach.</p>
+                </div>
+                 <div class="footer-links">
+                    <h4 class="footer-heading">Top Exams</h4>
+                   <ul class="footer-list">
+                        <li><a href="https://jeemain.nta.nic.in/" class="footer-link">JEE Mains 2026</a></li>
+                        <li><a href="https://cgat.gov.in/" class="footer-link">CAT 2026</a></li>
+                        <li><a href="https://neet.nta.nic.in/" class="footer-link">NEET 2026</a></li>
+                        <li><a href="https://gate2026.iitg.ac.in/" class="footer-link">GATE 2026</a></li>
+                        <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link">WBJEE 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">JEXPO 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">VOCLATE 2026</a></li>
+                    </ul>
+                </div>l>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-list">
+                        <li><a href="Help_Center.html" class="footer-link">Help Center </a></li>
+                        <li><a href="Privacy_Policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="Terms _of _Service.html" class="footer-link">Terms of Service</a></li>
+                        <li><a href="FAQs.html" class="footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-list">
+                        <li class="footer-list-item">Admission Guidance</li>
+                        <li class="footer-list-item">College Selection</li>
+                        <li class="footer-list-item">Career Counseling</li>
+                        <li class="footer-list-item">Document Verification</li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4 class="footer-heading">Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 The Admission Solution — All rights reserved. Empowering education journeys.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Function
+        function toggleFaq(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.faq-icon');
+            
+            answer.classList.toggle('active');
+            button.classList.toggle('active');
+            
+            if (answer.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Dark/Light Mode
+        const darkModeBtn = document.getElementById('darkModeBtn');
+        const mobileDarkBtn = document.getElementById('mobileDarkBtn');
+        
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                if(darkModeBtn) darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                if(mobileDarkBtn) mobileDarkBtn.innerHTML = '<i class="fas fa-sun"></i> Dark/Light';
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+                if(darkModeBtn) darkModeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                if(mobileDarkBtn) mobileDarkBtn.innerHTML = '<i class="fas fa-moon"></i> Dark/Light';
+            }
+        }
+        
+        function toggleDarkMode() {
+            if (document.body.classList.contains('dark-mode')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        }
+        
+        if (darkModeBtn) darkModeBtn.addEventListener('click', toggleDarkMode);
+        if (mobileDarkBtn) mobileDarkBtn.addEventListener('click', toggleDarkMode);
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            setTheme('dark');
+        } else if (savedTheme === 'light') {
+            setTheme('light');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            setTheme('dark');
+        }
+        
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuDiv = document.getElementById('mobileMenu');
+        if(mobileBtn && mobileMenuDiv) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenuDiv.classList.toggle('hidden');
+            });
+        }
+        
+        // Auth demo functions
+        window.showLoginMessage = function() {
+            alert("🔐 Login portal is under development. This is the FAQs page for The Admission Solution.");
+        };
+        window.showRegisterMessage = function() {
+            alert("📝 Registration will be available soon. Thank you for your interest!");
+        };
+        
+        window.showContactAlert = function() {
+            alert("📞 Contact us: +91 8918126008 or email ashishmandal47200@gmail.com");
+        };
+        
+        // Smooth scroll for links
+        document.querySelectorAll('.footer-link, .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if(href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<script src="preloader.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

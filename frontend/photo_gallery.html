@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The Admission Solution | College Photo Gallery + College Details</title>
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('theme-dark');document.body.classList.add('dark-mode','dark');}})();</script>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="preloader.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ========== NAVBAR STYLES (existing robust) ========== */
+    :root {
+      --navbar-bg: #ffffff;
+      --navbar-text: #1a1a2e;
+      --navbar-text-light: #4a4a6a;
+      --navbar-border: #e0e0e0;
+      --primary-color: #0056b3;
+      --primary-hover: #003d82;
+      --dropdown-bg: #ffffff;
+      --dropdown-shadow: rgba(0, 0, 0, 0.1);
+      --avatar-border: #dee2e6;
+      --mobile-bg: #ffffff;
+    }
+    [data-theme="dark"] {
+      --navbar-bg: #1a1a2e;
+      --navbar-text: #ffffff;
+      --navbar-text-light: #b8b8d0;
+      --navbar-border: #2d2d44;
+      --primary-color: #0d6efd;
+      --primary-hover: #0b5ed7;
+      --dropdown-bg: #2d2d44;
+      --dropdown-shadow: rgba(0, 0, 0, 0.3);
+      --avatar-border: #3d3d5c;
+      --mobile-bg: #1a1a2e;
+    }
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--navbar-bg);
+      box-shadow: 0 2px 10px var(--dropdown-shadow);
+      transition: all 0.3s ease;
+    }
+    .navbar-container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .navbar-inner { display: flex; justify-content: space-between; align-items: center; min-height: 70px; }
+    .logo-area img { height: auto; width: 130px; display: block; }
+    .desktop-menu { display: flex; align-items: center; gap: 24px; }
+    .nav-link { color: var(--navbar-text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-link:hover { color: var(--primary-color); }
+    .dark-mode-btn { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--navbar-text); padding: 8px; border-radius: 50%; }
+    .auth-buttons { display: flex; gap: 12px; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary-color); color: var(--primary-color); padding: 8px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background-color: var(--primary-color); border: none; color: white; padding: 8px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+    .user-menu { position: relative; }
+    .user-menu-btn { display: flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; }
+    .user-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .user-dropdown { position: absolute; top: 100%; right: 0; background-color: var(--dropdown-bg); border-radius: 12px; min-width: 180px; opacity: 0; visibility: hidden; transition: 0.2s; }
+    .user-menu:hover .user-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-item { display: block; padding: 12px 20px; color: var(--navbar-text); text-decoration: none; }
+    .hidden { display: none !important; }
+    .mobile-menu-btn { display: none; }
+    .mobile-toggle { background: none; border: none; font-size: 24px; color: var(--navbar-text); cursor: pointer; }
+    .mobile-nav { position: fixed; top: 70px; left: 0; right: 0; background-color: var(--mobile-bg); padding: 16px 24px; z-index: 999; transform: translateX(-100%); transition: transform 0.3s; }
+    .mobile-nav.active { transform: translateX(0); }
+    .mobile-links { display: flex; flex-direction: column; gap: 12px; }
+    @media (max-width: 767px) { .desktop-menu { display: none; } .mobile-menu-btn { display: block; } }
+
+    /* gallery main */
+    .gallery-wrapper { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 4rem; flex: 1; }
+    .project-header { text-align: center; margin-bottom: 3rem; }
+    .project-badge { background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; color: white; display: inline-block; margin-bottom: 1rem; }
+    h1 { font-size: 2.8rem; font-weight: 700; background: linear-gradient(145deg, #0f2b3d, #1b4a6e); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    .subhead { font-size: 1.1rem; color: #334155; border-bottom: 2px solid #e2e8f0; display: inline-block; padding-bottom: 0.3rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+
+    /* photo card */
+    .photo-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px -12px rgba(0,0,0,0.1); transition: all 0.3s ease; cursor: pointer; }
+    .photo-card:hover { transform: translateY(-6px); box-shadow: 0 25px 40px -14px rgba(0,0,0,0.2); }
+    .img-container { aspect-ratio: 4 / 3; background: #eef2ff; overflow: hidden; }
+    .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .photo-card:hover .img-container img { transform: scale(1.03); }
+    .photo-info { padding: 1.3rem 1.2rem 1.2rem; }
+    .location-name { font-size: 1.35rem; font-weight: 700; color: #0c4a6e; display: flex; align-items: center; gap: 8px; }
+    .photo-caption { font-size: 0.85rem; color: #475569; margin-top: 8px; border-left: 3px solid #3b82f6; padding-left: 10px; }
+    .click-hint { margin-top: 10px; font-size: 0.8rem; font-weight: 600; color: #3b82f6; background: #eef2ff; display: inline-block; padding: 0.2rem 0.8rem; border-radius: 20px; }
+
+    /* ========== COLLEGE DETAILS MODAL (4 cards) ========== */
+    .college-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+ backdrop-filter: blur(6px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .college-modal.active { display: flex; animation: fadeIn 0.2s; }
+    .modal-container {
+      max-width: 1200px;
+      width: 100%;
+      max-height: 90vh;
+      background: var(--navbar-bg);
+      border-radius: 32px;
+      overflow-y: auto;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.4);
+      position: relative;
+      padding: 1.8rem;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--navbar-border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .modal-header h2 { font-size: 1.8rem; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+    .close-modal-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--navbar-text); transition: 0.2s; }
+    .close-modal-btn:hover { color: #ef4444; transform: scale(1.1); }
+    .college-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .college-card-detail {
+      background: var(--navbar-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid var(--navbar-border);
+      transition: transform 0.2s;
+    }
+    .college-card-detail:hover { transform: translateY(-5px); }
+    .college-img {
+      height: 160px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .college-img img { width: 100%; height: 100%; }
+    .college-info { padding: 1rem 1.2rem 1.2rem; }
+    .college-name { font-weight: 800; font-size: 1.2rem; color: #0f172a; margin-bottom: 0.5rem; }
+    .college-desc { font-size: 0.85rem; color: #475569; margin: 0.5rem 0; line-height: 1.4; }
+    .college-badge { background: #e6f0ff; color: #0056b3; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; display: inline-block; margin-top: 8px; }
+    @media (max-width: 640px) {
+      .modal-container { padding: 1rem; }
+      .modal-header h2 { font-size: 1.3rem; }
+      .college-grid-4 { gap: 1rem; }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* lightbox (legacy) */
+    .lightbox { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.94); z-index:1500; justify-content:center; align-items:center; cursor:pointer; }
+    .lightbox.active { display: flex; }
+    .lightbox-content { max-width: 90vw; max-height: 85vh; background:#0f172a; border-radius: 24px; overflow: hidden; }
+    .lightbox-content img { width:100%; max-height:75vh; object-fit:contain; }
+    .close-lightbox { position: absolute; top:16px; right:24px; font-size:2rem; color:white; background:rgba(0,0,0,0.5); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+    .footer { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0; padding: 3rem 0 0; margin-top: auto; }
+    .footer-container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-heading { font-weight: 600; margin-bottom: 1rem; color: white; }
+    .footer-list { list-style: none; }
+    .footer-link { color: #94a3b8; text-decoration: none; font-size: 0.85rem; }
+    .social-icons { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+    .social-link { background: rgba(255,255,255,0.08); width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #cbd5e1; transition: 0.2s; }
+    .footer-copyright { text-align: center; padding: 1.2rem; font-size: 0.75rem; }
+     /* footer styles fully responsive + dark mode */
+        .footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 3.5rem 0 0 0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            transition: background 0.3s;
+        }
+        body.dark-mode .footer {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-brand img { margin-bottom: 0.8rem; max-width: 130px; }
+        .footer-text { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
+        .footer-heading { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; color: white; position: relative; display: inline-block; }
+        .footer-heading:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 2rem; height: 2px; background: #2c7da0; border-radius: 2px; }
+        .footer-list { list-style: none; padding: 0; margin: 0; }
+        .footer-list li { margin-bottom: 0.6rem; }
+        .footer-link { color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.2s; }
+        .footer-link:hover { color: #3b82f6; transform: translateX(3px); display: inline-block; }
+        .footer-list-item { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.6rem; cursor: default; }
+        .social-icons { display: flex; gap: 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+        .social-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 50%; color: #cbd5e1; transition: all 0.3s; }
+        .social-link:hover { background: #2c7da0; color: white; transform: translateY(-3px); }
+        .footer-copyright { text-align: center; padding: 1.2rem 0; font-size: 0.75rem; color: #64748b; }
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: repeat(2,1fr); gap: 1.8rem; text-align: center; }
+            .footer-brand { grid-column: span 2; text-align: center; }
+            .footer-heading:after { left: 50%; transform: translateX(-50%); }
+            .footer-list { text-align: center; }
+            .social-icons { justify-content: center; }
+        }
+        @media (max-width: 640px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-brand { grid-column: span 1; }
+        }
+        /* Clean card styles - image focused with button */
+.college-card-detail {
+  background: var(--navbar-bg);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border: 1px solid var(--navbar-border);
+  transition: transform 0.25s ease, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.college-card-detail:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+}
+
+.college-img {
+  height: 200px;
+  background: #eef2ff;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.college-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.college-card-detail:hover .college-img img {
+  transform: scale(1.03);
+}
+
+.college-info {
+  padding: 1rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.college-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #0f172a;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.college-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.visit-website-btn {
+  background: linear-gradient(95deg, #0056b3, #0a6bc2);
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 40px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,86,179,0.2);
+  width: 100%;
+  justify-content: center;
+}
+
+.visit-website-btn i {
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+.visit-website-btn:hover {
+  background: linear-gradient(95deg, #003d82, #0056b3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,86,179,0.25);
+}
+
+.visit-website-btn:active {
+  transform: translateY(1px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .college-img {
+    height: 160px;
+  }
+  .college-name {
+    font-size: 0.95rem;
+  }
+  .visit-website-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+}
+/* WhatsApp Floating Button - Complete Responsive CSS */
+/* Works on all devices: mobile, tablet, desktop */
+
+/* Reset and Base Styles */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  /* Smooth animation on hover */
+  transition: all 0.3s ease-in-out;
+}
+
+/* WhatsApp Button Styling */
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  /* For better touch target on mobile */
+  cursor: pointer;
+}
+
+/* WhatsApp Icon Styling */
+.whatsapp-btn i {
+  font-size: 32px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effects for Desktop */
+.whatsapp-btn:hover {
+  background-color: #20b359;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-btn:hover i {
+  transform: scale(1.05);
+}
+
+/* Active/Tap Effect for Mobile */
+.whatsapp-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================ */
+/* RESPONSIVE BREAKPOINTS FOR ALL DEVICES */
+/* ============================================ */
+
+/* Large Desktop Screens (1200px and above) */
+@media screen and (min-width: 1200px) {
+  .whatsapp-float {
+    bottom: 30px;
+    right: 30px;
+  }
+  
+  .whatsapp-btn {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 36px;
+  }
+}
+
+/* Desktop and Laptop (992px - 1199px) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+  .whatsapp-float {
+    bottom: 25px;
+    right: 25px;
+  }
+  
+  .whatsapp-btn {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 32px;
+  }
+}
+
+/* Tablets (iPad, Surface, etc.) - Portrait & Landscape (768px - 991px) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .whatsapp-btn {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 30px;
+  }
+}
+
+/* Mobile Devices - Landscape (576px - 767px) */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 28px;
+  }
+}
+
+/* Mobile Devices - Portrait (up to 575px) */
+@media screen and (max-width: 575px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .whatsapp-btn i {
+    font-size: 26px;
+  }
+}
+
+/* Very Small Devices (iPhone SE, small Android - up to 375px) */
+@media screen and (max-width: 375px) {
+  .whatsapp-float {
+    bottom: 12px;
+    right: 12px;
+  }
+  
+  .whatsapp-btn {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 24px;
+  }
+}
+
+/* ============================================ */
+/* ACCESSIBILITY & SAFE AREA SUPPORT */
+/* ============================================ */
+
+/* For devices with notches (iPhone X and above) */
+@supports (padding: max(0px)) {
+  .whatsapp-float {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    right: max(15px, env(safe-area-inset-right));
+  }
+}
+
+/* For users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-btn,
+  .whatsapp-btn i {
+    transition: none;
+    transform: none;
+  }
+  
+  .whatsapp-btn:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .whatsapp-btn {
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px black, 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Optional: Ripple effect class (for advanced interaction) */
+.whatsapp-float.ripple-effect {
+  position: fixed;
+}
+
+/* Optional: Pulse animation for attention (add this class to whatsapp-float div if needed) */
+.whatsapp-float.pulse-animation .whatsapp-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Optional: Tooltip text on hover (for desktop) */
+.whatsapp-btn::before {
+  content: "Chat with us";
+  position: absolute;
+  right: 70px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.whatsapp-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  right: 80px;
+}
+
+/* Hide tooltip on mobile/tablet (since there's no hover) */
+@media (max-width: 768px) {
+  .whatsapp-btn::before {
+    display: none;
+  }
+}
+
+/* Ensure Font Awesome is loaded (add to your HTML head) */
+/* 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+*/
+  </style>
+</head>
+
+<body>
+  <!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/918918126008" target="_blank" class="whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+<nav id="navbar" class="navbar-wrapper">
+  <div class="navbar-container">
+    <div class="navbar-inner">
+      <div class="logo-area"><img src="https://agl.ac/wp-content/uploads/2025/10/Admission-Group-AG-Logo.png" width="123" alt=""></div>
+      <div class="desktop-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link">About</a>
+        <a href="index.html" class="nav-link">Colleges</a>
+        <a href="index.html" class="nav-link">Contact</a>
+        <a href="photo_gallery.html" class="nav-link">Photo Gallery</a>
+        <button id="darkModeToggle" class="dark-mode-btn"><i class="fas fa-moon"></i></button>
+        <div id="authButtons" class="auth-buttons"><button onclick="alert('Login demo')" class="btn-outline">Login</button><button onclick="alert('Register demo')" class="btn-primary">Register</button></div>
+        <div id="userMenu" class="user-menu hidden"><button class="user-menu-btn"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="user-avatar"><i class="fas fa-chevron-down"></i></button><div class="user-dropdown"><a href="#" class="dropdown-item">Dashboard</a><button class="dropdown-item logout-btn">Logout</button></div></div>
+      </div>
+      <div class="mobile-menu-btn"><button id="mobileMenuBtn" class="mobile-toggle"><i class="fas fa-bars"></i></button></div>
+    </div>
+  </div>
+  <div id="mobileMenu" class="mobile-nav"><div class="mobile-links"><a href="#" class="mobile-link">Home</a><a href="#" class="mobile-link">About</a><a href="#" class="mobile-link">Colleges</a><a href="#" class="mobile-link">Contact</a><a href="photo_gallery.html" class="mobile-link">Photo Gallery</a><button onclick="alert('Login')" class="mobile-login">Login</button><button onclick="alert('Register')" class="mobile-register">Register</button></div></div>
+</nav>
+
+<div class="gallery-wrapper">
+  <div class="project-header">
+    <div class="project-badge">✦ Admission Open 2026-27 ✦</div>
+    <h1>Photo Gallery</h1>
+    <div class="subhead">Higher Education Institutions of West Bengal at a Glance</div>
+  </div>
+  <div id="galleryGrid" class="gallery-grid"></div>
+</div>
+
+<!-- College Details Modal (4 cards) -->
+<div id="collegeModal" class="college-modal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2><span id="modalLocationName">...</span> – Top Institutions</h2>
+      <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+    </div>
+    <div id="collegeCardsGrid" class="college-grid-4">
+      <!-- dynamic 4 college cards will be injected -->
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox for original image preview -->
+<div id="lightbox" class="lightbox"><div class="lightbox-content"><span class="close-lightbox">&times;</span><img id="lightboxImg" src=""><div id="lightboxCaption" class="lightbox-caption"></div></div></div>
+
+
+    <!-- Footer (Fully Responsive Consistent) -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="Admission Solution Logo">
+                    <p class="footer-text">Empowering students across West Bengal with ethical admission guidance and career clarity.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Top Exams</h4>
+                   <ul class="footer-list">
+                        <li><a href="https://jeemain.nta.nic.in/" class="footer-link">JEE Mains 2026</a></li>
+                        <li><a href="https://cgat.gov.in/" class="footer-link">CAT 2026</a></li>
+                        <li><a href="https://neet.nta.nic.in/" class="footer-link">NEET 2026</a></li>
+                        <li><a href="https://gate2026.iitg.ac.in/" class="footer-link">GATE 2026</a></li>
+                        <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link">WBJEE 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">JEXPO 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">VOCLATE 2026</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-list">
+                        <li><a href="Help_Center.html" class="footer-link">Help Center</a></li>
+                        <li><a href="Privacy_Policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="Terms _of _Service.html" class="footer-link">Terms of Service</a></li>
+                        <li><a href="FAQs.html" class="footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-list">
+                        <li class="footer-list-item">Admission Guidance</li>
+                        <li class="footer-list-item">College Selection</li>
+                        <li class="footer-list-item">Career Counseling</li>
+                        <li class="footer-list-item">Document Verification</li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4 class="footer-heading">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 The Admission Solution — All rights reserved. Your privacy is respected.</p>
+            </div>
+        </div>
+    </footer> 
+
+<script>
+  // ---------- GALLERY DATA (with detailed colleges mapping) ----------
+  // Each district entry includes 4 detailed colleges (name, image, description, accreditation)
+  const galleryData = [
+    { id: "alp1", 
+    location: "Alipurduar",
+     imgUrl: "https://alipurduartourism.com/wp-content/uploads/2022/09/SUPRIYO-RAY-SARKAR-1.jpg", 
+     caption: "Scenic gateway to higher education in eastern foothills."
+     },
+    { id: "bnk1",
+     location: "Bankura", 
+     imgUrl: "https://www.scrolldroll.com/wp-content/uploads/2022/02/Bankura_places-to-visit-in-west-bengal-scaled.jpg",
+      caption: "Heritage & emerging technical institutes." 
+    },
+    { id: "brb1",
+     location: "Birbhum",
+      imgUrl: "https://static.wixstatic.com/media/478e4e_bcc990364d6e47e787a53cea523d2ba8~mv2.jpg",
+       caption: "Cultural heart with renowned teacher training colleges." 
+      },
+    { id: "cooch1",
+     location: "Cooch Behar",
+      imgUrl: "https://vistapointe.net/images/cooch-behar-palace-3.jpg",
+       caption: "Royal legacy meets modern degree colleges." 
+      },
+    { id: "kol1",
+     location: "Kolkata",
+      imgUrl: "https://c.ndtvimg.com/2026-01/rt236fh8_kolkata_625x300_29_January_26.jpg",
+       caption: "Metropolitan hub of premier private universities."
+       },
+    { id: "dakshin1",
+     location: "Dakshin Dinajpur",
+      imgUrl: "https://temple.yatradham.org/public/Product/temple/temple_fPSil6S8_202408151243490.jpg",
+       caption: "Rising centers for arts & science."
+       },
+    { id: "darj1",
+     location: "Darjeeling", 
+     imgUrl: "https://picsum.photos/id/29/600/450",
+      caption: "Hill station with reputed management institutes."
+     },
+    { id: "howrah1",
+     location: "Howrah",
+      imgUrl: "https://wallpapers.com/images/hd/kolkata-howrah-bridge-tgu5jpy9dw3gngq1.jpg",
+       caption: "Industrial belt with top engineering colleges."
+       },
+     { id: "malda1",
+      location: "Malda",
+       imgUrl: "https://alipurduartourism.com/wp-content/uploads/2022/09/SUPRIYO-RAY-SARKAR-1.jpg", 
+       caption: "Scenic gateway to higher education in eastern foothills." 
+      },
+    { id: "bnk1",
+     location: "Murshidabad",
+      imgUrl: "https://www.scrolldroll.com/wp-content/uploads/2022/02/Bankura_places-to-visit-in-west-bengal-scaled.jpg",
+       caption: "Heritage & emerging technical institutes."
+       },
+    { id: "brb1",
+     location: "Birbhum",
+      imgUrl: "https://static.wixstatic.com/media/478e4e_bcc990364d6e47e787a53cea523d2ba8~mv2.jpg", 
+      caption: "Cultural heart with renowned teacher training colleges."
+     },
+    { id: "cooch1", 
+    location: "Cooch Behar",
+     imgUrl: "https://vistapointe.net/images/cooch-behar-palace-3.jpg",
+      caption: "Royal legacy meets modern degree colleges."
+     },
+    { id: "kol1",
+     location: "Kolkata", 
+     imgUrl: "https://c.ndtvimg.com/2026-01/rt236fh8_kolkata_625x300_29_January_26.jpg",
+      caption: "Metropolitan hub of premier private universities." 
+    },
+    { id: "dakshin1", 
+    location: "Dakshin Dinajpur",
+     imgUrl: "https://temple.yatradham.org/public/Product/temple/temple_fPSil6S8_202408151243490.jpg",
+      caption: "Rising centers for arts & science." 
+    },
+    { id: "darj1", 
+    location: "Darjeeling", 
+    imgUrl: "https://picsum.photos/id/29/600/450",
+     caption: "Hill station with reputed management institutes." 
+    },
+    { id: "howrah1",
+     location: "Howrah",
+      imgUrl: "https://wallpapers.com/images/hd/kolkata-howrah-bridge-tgu5jpy9dw3gngq1.jpg", 
+      caption: "Industrial belt with top engineering colleges." 
+    }
+  ];
+
+  // Comprehensive college dataset for each location (4 unique colleges per location)
+  const collegesByLocation = {
+    "Alipurduar": [
+      { name: "Alipurduar Ashutosh B.Ed. College",
+       image: "https://alipurduarashutoshbedcollege.net/Uploads/Master/200220190155logo.png",
+        description: "Alipurduar Ashutosh B.Ed. College is a private teacher training institution in Alipurduar, West Bengal, offering B.Ed. and D.El.Ed. programs with a focus on quality education and professional development. ", 
+        badge: "Est. 2017" ,
+        website:'https://www.collegeadmission.in/college/alipurduar-ashutosh-bed-college-alipurduar-510#google_vignette'
+      },
+      { name: "Alipurduar Mahila Mahavidyalaya",
+       image: "https://cache.careers360.mobi/media/colleges/social-media/logo/Logo_of_Alipurduar_Mahila_Mahavidyalaya_Alipurduar_Logo.png",
+        description: "Alipurduar Mahila Mahavidyalaya is a women's college in Alipurduar, established in 2007, offering undergraduate programs and quality education under the affiliation of the University of North Bengal. ",
+         badge: "University of North Bengal,Siliguri" ,
+         website:"https://alipurduargirlscollege.org/"
+        },
+      { name: "Nurul Islam College of Pharmacy",
+       image: "https://cache.careers360.mobi/media/colleges/social-media/logo/Logo_53l0ytt.jpg", 
+       description: "Nurul Islam College of Pharmacy is a pharmacy institution dedicated to providing quality education in pharmaceutical sciences, focusing on academic excellence, practical training, and career development in the healthcare sector.",
+        badge: "WBHUS", 
+        website:"https://nimsrlc.org.in/"
+      },
+      { name: "Falakata B ED College",
+       image: "https://tse3.mm.bing.net/th/id/OIP.Dk8dkmoJmKkTL9pQ9tlb3gAAAA?pid=Api&P=0&h=180", 
+       description: "Falakata B.Ed. College is a co-educational teacher training college in Alipurduar, established in 2007, offering NCTE NCTE-approved B.Ed. programs focused on quality teacher education and professional development.",
+        badge: " NCTE",
+        website:"https://www.collegeadmission.in/college/falakata-bed-college-falakata-217#google_vignette"
+      }
+    ],
+    "Bankura": [
+      { name: "Bankura Unnayani Institute Of Engineering", 
+      image: "https://images.shiksha.com/mediadata/images/1727939570phph0gYhX.jpeg",
+       description: "Bankura Unnayani Institute of Engineering is a private engineering college in Bankura, West Bengal, offering undergraduate and postgraduate technical programs with a focus on innovation, practical learning, and industry-oriented education.",
+        badge: "AICTE",
+        website:"https://www.collegedekho.com/colleges/bankura-unnayani-institute-of-engineering"
+      },
+      { name: "ICIS College BANKURA", 
+      image: "https://tse3.mm.bing.net/th/id/OIP.KRIxheLnD0mYG-UF_FBvxAAAAA?pid=Api&P=0&h=180",
+       description: "ICIS College Bankura is a private undergraduate college in Bankura, West Bengal, offering IT and management programs with a focus on professional education and career-oriented learning.",
+        badge: "Bankura University",
+        website:"https://www.collegeadmission.in/college/institute-of-computer-and-information-sciences-icis-bankura-1119" 
+      },
+      { name: "Belarani Institute of Nursing",
+       image: "https://tse3.mm.bing.net/th/id/OIP.hEowkOtlJr5R2l5xoDakYQAAAA?pid=Api&P=0&h=180",
+        description: "Belarani Institute of Nursing is a leading nursing college in Bankura, West Bengal, dedicated to quality healthcare education, practical training, and compassionate patient care..", 
+        badge: "INC & WBNC Approved" 
+      },
+      { name: "Rasulpur Protik Nursing Institution",
+       image: "https://tse3.mm.bing.net/th/id/OIP.FSIYvCLc1g_5C45i3qyOIgAAAA?pid=Api&P=0&h=180",
+        description: "Rasulpur Protik Nursing Institution is a nursing college in West Bengal established in 2020, committed to providing quality healthcare education and skilled professionals to meet the growing demands of the healthcare industry.",
+         badge: "INC & WBNC Approved"
+         },
+          { name: "Nakshatra Institute of Nursing",
+       image: "https://tse1.mm.bing.net/th/id/OIP.M5HOjyD14MIseh9Mmsf9pAHaHl?pid=Api&P=0&h=180",
+        description: "Nakshatra Institute of Nursing is a nursing college in West Bengal established in 2020, committed to providing quality healthcare education and skilled professionals to meet the growing demands of the healthcare industry.",
+         badge: "INC & WBNC Approved"
+         }
+    ],
+    "Birbhum": [
+      { name: "Mrinalini Devi College of Nursing.",
+       image: "https://tse1.mm.bing.net/th/id/OIP.PlzogtK69qPihi0TJJamXwAAAA?pid=Api&P=0&h=180", 
+       description: "Top-ranked in district for science streams.", 
+       badge: "INC & WBNC Approved" 
+      },
+      { name: "Seacom Skills University",
+       image: "https://tse1.mm.bing.net/th/id/OIP.hf5X6iF-S2IGbg9717k2IwAAAA?pid=Api&P=0&h=180",
+        description: "Proximity to Visva-Bharati, cultural excellence.",
+         badge: "Heritage campus"
+         },
+      { name: "Santiniketan nursing institute", 
+      image: "https://tse4.mm.bing.net/th/id/OIP.43Q_I5b9YPTYGROYTcohSAAAAA?pid=Api&P=0&h=180",
+       description: "Modern library, strong alumni network.",
+        badge: "INC & WBNC Approved"
+       },
+      { name: "Sainthia Nursing Institute ",
+       image: "https://tse4.mm.bing.net/th/id/OIP._8KlL2FmcSQn1_pWazKjXQHaHP?pid=Api&P=0&h=180", 
+      description: "Vocational training integrated with degree courses.", 
+      badge: "INC & WBNC Approved" }
+    ],
+    "Cooch Behar": [
+      { name: "Cooch Behar College", image: "https://images.pexels.com/photos/918433/pexels-photo-918433.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Premier institution since 1962, sprawling campus.", badge: "Ranked in top 10%" },
+      { name: "University B.T. & Evening College", image: "https://images.pexels.com/photos/1128318/pexels-photo-1128318.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Flexible timings for working students.", badge: "Evening courses" },
+      { name: "Thakur Panchanan Mahila Mahavidyalaya", image: "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Women's college with leadership development.", badge: "Women empowerment" },
+      { name: "Dinhata College", image: "https://images.pexels.com/photos/2026324/pexels-photo-2026324.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Smart classrooms, sports facilities, scholarships.", badge: "Sports excellence" }
+    ],
+    "Kolkata": [
+      { name: "St. Xavier's university", 
+      image: "https://tse2.mm.bing.net/th/id/OIP.5Ww48tzeT6ZR0iOYfktTFAHaI0?pid=Api&P=0&h=180",
+       description: "Premier liberal arts & sciences, global collaborations.", 
+       badge: "AICTE",
+       website:"https://www.sxuk.edu.in/"
+      },
+      { name: "Heritage Institute of Technology",
+       image: "https://tse1.mm.bing.net/th/id/OIP.cnQkIjapPtHEIftEdHIhJQAAAA?pid=Api&P=0&h=180",
+        description: "Top private engineering college, excellent placements.",
+         badge: "NBA accredited",
+         website:"https://heritageit.edu/" 
+        },
+      { name: "Techno India University",
+       image: "https://tse4.mm.bing.net/th/id/OIP.q0bbGjurePdOyEWu_XShGgAAAA?pid=Api&P=0&h=180", 
+       description: "Multi-disciplinary, innovation hub.", 
+       badge: "WBTU affiliated",
+       website:"https://www.technoindiauniversity.ac.in/" 
+      },
+      { name: "Apollo College of Nursing",
+       image: "https://tse3.mm.bing.net/th/id/OIP.eftFIRj1Jj2EQgOrPcRoVwAAAA?pid=Api&P=0&h=180", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+      { name: "Amity University ",
+       image: "https://f2.leadsquaredcdn.com/t/t20210525164438/content/common/images/Amity%20Kolkata%20Blue%20logo.png", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "The Neotia University ",
+       image: "https://mir-s3-cdn-cf.behance.net/projects/404/279a38102498679.Y3JvcCwxNDAwLDEwOTUsMCwxNTI.png", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+      { name: "Institute Of Engineering and Management(IEM)",
+       image: "https://img.jagranjosh.com/images/2022/May/3152022/IEMKolkata.png", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+      { name: "University Of Engineering and Management(UEM)",
+       image: "https://tse1.mm.bing.net/th/id/OIP.3HG0Acli0roWugC4EONUSwHaEK?pid=Api&P=0&h=180", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "Narula Institute of Technology",
+       image: "https://image.pngaaa.com/164/1099164-middle.png", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "Guru Nanak Institute of Technology",
+       image: "https://gnit.ac.in/apply-now/assets/img/logos/logo-2.png", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+      { name: "Swami Vivekananda Institute of Science and Technology",
+       image: "https://images.shiksha.com/mediadata/images/1598440448php7qEnKL.jpg", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "Adamas University",
+       image: "https://www.campusoption.com/images/colleges/logos/15_03_17_044329_Logo.jpg", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "Brainware University",
+       image: "https://tse3.mm.bing.net/th/id/OIP.2qMTeZJSB3aF2vvoidfvSAAAAA?pid=Api&P=0&h=180", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "J.D. Birla Institute",
+       image: "https://tse3.mm.bing.net/th/id/OIP.BCzfRnqe2mTzlQYnsmW_-AHaHa?pid=Api&P=0&h=180", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "KPC Medical College and Hospital",
+       image: "https://images.shiksha.com/mediadata/images/1600746904phpQtmv9f.jpg  ", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      },
+       { name: "Calcutta Institute of Nursing",
+       image: "https://yt3.googleusercontent.com/Mk9AeQm3f6K__v6oKn6i7BYb0APJZfrlveHES8qh_66jPk0IA4ysPkm6-ivTRWee4b_QA1PzDQ=s900-c-k-c0x00ffffff-no-rj", 
+       description: "Commerce & management focus, industry links.",
+        badge: "A+ grade" 
+      }
+    ],
+    "Dakshin Dinajpur": [
+      { name: "Susparsha Nursing College",
+       image: "https://tse1.mm.bing.net/th/id/OIP.HUkohCXyHCQhTdnHI9d9OQHaHa?pid=Api&P=0&h=180", 
+       description: "Known for humanities, research cell.", 
+       badge: "UGC 12B",
+      website: "http://www.susparsha.com/CollegeCourse.aspx" },
+      { name: "Not Define ", image: "https://images.pexels.com/photos/1454360/pexels-photo-1454360.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Eco-friendly campus with digital resources.", badge: "Green campus" },
+      { name: "Not Define", image: "https://images.pexels.com/photos/262347/pexels-photo-262347.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Affordable fee structure, high pass percentage.", badge: "Merit scholarships" },
+      { name: "Not Define", image: "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Vocational courses and placement drive annually.", badge: "Rural uplift" }
+    ],
+    "Darjeeling": [
+      { name: "Darjeeling Hill Institute of Technology & Management",
+       image: "https://tse3.mm.bing.net/th/id/OIP.rAP-VESguAzuGv0SAU4ADgHaHa?pid=Api&P=0&h=180", 
+       description: "Hill campus, strong natural sciences.",
+        badge: "Est. 1947"
+       },
+      { name: "Indian Institute of Legal Studies",
+       image: "https://lawbhoomi.com/law-college-search/wp-content/uploads/2022/09/Indian-Institute-of-Legal-Studies-Shimla.jpg",
+        description: "Management & media studies with global exposure.", 
+        badge: "Autonomous",
+      },
+      { name: "St. Joseph's College",
+       image: "https://tse1.mm.bing.net/th/id/OIP.S9FAVFGJpo7Nqek8SUHXlgHaG4?pid=Api&P=0&h=180",
+        description: "Modern infrastructure, vibrant student life.", 
+        badge: "Sports academy"
+       },
+      { name: "Inspiria Knowledge Campus", 
+      image: "https://images.shiksha.com/mediadata/images/1694536141phpnB1eby.jpeg", 
+      description: "Adventure sports integrated curriculum.",
+       badge: "Tourism courses"
+       },
+       { name: "Siliguri Institute of Technology", 
+      image: "https://d299ydywi1tak7.cloudfront.net/media/colleges/51/logo/sit_logo.jpg", 
+      description: "Adventure sports integrated curriculum.",
+       badge: "Tourism courses"
+       }
+    ],
+    "Howrah": [
+      { name: "Bengal College of Engineering & Technology", image: "https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Top B.Tech programs, 90% placement record.", badge: "Private institute" },
+      { name: "Howrah College", image: "https://images.pexels.com/photos/301926/pexels-photo-301926.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Traditional arts and commerce, central location.", badge: "Heritage" },
+      { name: "Narula Institute of Technology", image: "https://images.pexels.com/photos/367298/pexels-photo-367298.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Industry tie-ups, research labs.", badge: "NAAC A" },
+      { name: "Liluah College", image: "https://images.pexels.com/photos/262347/pexels-photo-262347.jpeg?auto=compress&cs=tinysrgb&w=400", description: "Women-centric, digital campus.", badge: "Empowerment cell" }
+    ]
+  };
+
+  // fallback for any missing location
+  function getCollegesForLocation(location) {
+    if (collegesByLocation[location]) return collegesByLocation[location];
+    return [
+      { name: `${location} Model College`, image: "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg", description: "Premier institution offering diverse programs.", badge: "A+ Grade" },
+      { name: `${location} Institute of Technology`, image: "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg", description: "Engineering & management excellence.", badge: "NBA" },
+      { name: `${location} Women's College`, image: "https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg", description: "Empowering through education.", badge: "Women scholarship" },
+      { name: `${location} Evening College`, image: "https://images.pexels.com/photos/262347/pexels-photo-262347.jpeg", description: "Flexible learning for professionals.", badge: "Affordable" }
+    ];
+  }
+
+  // render gallery cards
+  function renderGallery() {
+    const container = document.getElementById('galleryGrid');
+    if (!container) return;
+    let html = '';
+    galleryData.forEach(item => {
+      html += `
+        <div class="photo-card" data-location="${item.location}">
+          <div class="img-container"><img src="${item.imgUrl}" alt="${item.location}" loading="lazy" onerror="this.src='https://picsum.photos/id/13/600/450'"></div>
+          <div class="photo-info">
+            <div class="location-name"><i class="fas fa-map-marker-alt"></i> ${item.location}</div>
+            <div class="click-hint"><i class="fas fa-graduation-cap"></i> View Colleges →</div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    // attach click event for modal with 4 college cards
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const location = card.getAttribute('data-location');
+        if (location) showCollegeModal(location);
+      });
+    });
+  }
+
+  // show modal with 4 detailed college cards
+  function showCollegeModal(location) {
+    const modal = document.getElementById('collegeModal');
+    const modalLocationSpan = document.getElementById('modalLocationName');
+    const cardsGrid = document.getElementById('collegeCardsGrid');
+    if (!modal || !cardsGrid) return;
+    modalLocationSpan.innerText = location;
+    const colleges = getCollegesForLocation(location);
+    let cardsHtml = '';
+    colleges.slice(0,20).forEach(col => {
+      cardsHtml += `
+        <div class="college-card-detail">
+          <div class="college-img"><img src="${col.image}" alt="${col.name}" onerror="this.src='https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg'"></div>
+          <div class="college-info">
+            <div class="college-name">${col.name}</div>
+          </div>
+        </div>
+      `;
+    });
+    cardsGrid.innerHTML = cardsHtml;
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCollegeModal() {
+    const modal = document.getElementById('collegeModal');
+    if (modal) modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Lightbox functions
+  function initLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.querySelector('.close-lightbox');
+    window.openLightbox = (src, caption) => {
+      lightboxImg.src = src;
+      document.getElementById('lightboxCaption').innerText = caption;
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+    window.closeLightbox = () => {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+    closeBtn.addEventListener('click', window.closeLightbox);
+    lightbox.addEventListener('click', (e) => { if(e.target === lightbox) window.closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if(e.key==='Escape' && lightbox.classList.contains('active')) window.closeLightbox(); });
+  }
+
+  // mobile menu toggle
+  document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+    document.getElementById('mobileMenu')?.classList.toggle('active');
+  });
+  document.getElementById('closeModalBtn')?.addEventListener('click', closeCollegeModal);
+  document.getElementById('collegeModal')?.addEventListener('click', (e) => { if(e.target === document.getElementById('collegeModal')) closeCollegeModal(); });
+
+  // Modified modal rendering: Clean cards with images + Visit Website button (no description/badge)
+function showCollegeModal(location) {
+  const modal = document.getElementById('collegeModal');
+  const modalLocationSpan = document.getElementById('modalLocationName');
+  const cardsGrid = document.getElementById('collegeCardsGrid');
+  if (!modal || !cardsGrid) return;
+  modalLocationSpan.innerText = location;
+  const colleges = getCollegesForLocation(location);
+  let cardsHtml = '';
+  colleges.slice(0, 20).forEach(col => {
+    const websiteUrl = col.website && col.website !== "#" ? col.website : (col.website === "#" ? "#" : "#");
+    cardsHtml += `
+      <div class="college-card-detail">
+        <div class="college-img"><img src="${col.image}" alt="${col.name}" onerror="this.src='https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg'"></div>
+        <div class="college-info">
+          <div class="college-name">${col.name}</div>
+          <div class="college-btn-wrapper">
+            <button class="visit-website-btn" data-url="${websiteUrl}"><i class="fas fa-external-link-alt"></i> Visit Website</button>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+  cardsGrid.innerHTML = cardsHtml;
+  
+  // Attach event listeners to all buttons
+  document.querySelectorAll('.visit-website-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const url = btn.getAttribute('data-url');
+      if (url && url !== "#") {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        alert("Official website link coming soon. Stay tuned!");
+      }
+    });
+  });
+  
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+} 
+
+  renderGallery();
+  initLightbox();
+</script>
+<script src="preloader.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

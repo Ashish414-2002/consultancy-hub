@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Admission Solution</title>
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('theme-dark');document.body.classList.add('dark','dark-mode');}})();</script>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Tailwind CSS (full but light usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="preloader.css">
+    <style>
+        /* custom overrides & smooth transitions - full dark mode support */
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        /* Dark mode comprehensive overrides */
+        body.dark {
+            background-color: #0f172a;
+        }
+        body.dark .hero-section {
+            background: linear-gradient(105deg, #111827 0%, #1f2a3a 100%) !important;
+            border-bottom-color: #2d3748;
+        }
+        body.dark .hero-badge {
+            background: #1e2a3a;
+            color: #60a5fa;
+        }
+        body.dark .hero-title {
+            background: linear-gradient(145deg, #e2e8f0, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        body.dark .hero-desc {
+            color: #94a3b8;
+        }
+        body.dark .topic-chip {
+            background: #1e293b;
+            border-color: #334155;
+            color: #94a3b8;
+        }
+        body.dark .topic-chip:hover {
+            background: #2d3a50;
+            border-color: #3b82f6;
+            color: #93c5fd;
+        }
+        body.dark .topic-chip.bg-blue-100 {
+            background: #1e3a8a !important;
+            border-color: #3b82f6;
+            color: #bfdbfe;
+        }
+        body.dark .category-card {
+            background: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        body.dark .category-card p {
+            color: #9ca3af;
+        }
+        body.dark .category-card h3 {
+            color: #f1f5f9;
+        }
+        body.dark .card-icon {
+            background: #0f172a;
+            color: #60a5fa;
+        }
+        body.dark .article-list li span {
+            color: #cbd5e1;
+        }
+        body.dark .faq-section {
+            background: #0f172a;
+            border-top-color: #1e293b;
+        }
+        body.dark .accordion-item {
+            background: #1e293b;
+            border-color: #334155;
+        }
+        body.dark .accordion-question {
+            color: #4f555d;
+        }
+        body.dark .accordion-answer {
+            color: #a0aec0;
+        }
+        body.dark .contact-cta {
+            background: linear-gradient(115deg, #0f172a, #1e293b);
+            border: 1px solid #2d3a4e;
+        }
+        body.dark .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+        body.dark .btn-primary:hover {
+            background: #2563eb;
+        }
+        body.dark .search-wrapper input {
+            background: #0f172a;
+            border-color: #334155;
+            color: #f1f5f9;
+        }
+        body.dark .search-wrapper input::placeholder {
+            color: #64748b;
+        }
+        body.dark .search-wrapper i {
+            color: #94a3b8;
+        }
+        body.dark .no-results {
+            background: #1e293b;
+            color: #cbd5e6;
+        }
+        body.dark .navbar-wrapper {
+            background: #0f172a !important;
+            border-bottom: 1px solid #1e293b;
+        }
+        body.dark .nav-link {
+            color: #cbd5e6 !important;
+        }
+        body.dark .mobile-nav {
+            border-top-color: #1e293b;
+        }
+        body.dark .mobile-link {
+            color: #cbd5e6;
+        }
+        /* smooth transitions */
+        .category-card, .topic-chip, .btn-primary, .accordion-item {
+            transition: all 0.2s ease;
+        }
+        .accordion-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.2s;
+        }
+        .accordion-item.active .accordion-answer {
+            max-height: 220px;
+            padding: 0 24px 20px 24px;
+        }
+        .accordion-item.active .accordion-question i {
+            transform: rotate(180deg);
+        }
+        /* auth modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: white;
+            max-width: 420px;
+            width: 90%;
+            border-radius: 32px;
+            padding: 28px 24px;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+        body.dark .modal-container {
+            background: #1e293b;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+        }
+        body.dark .modal-container input {
+            background: #0f172a;
+            border-color: #334155;
+            color: white;
+        }
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+        .user-menu {
+            position: relative;
+        }
+        .user-dropdown {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            background: white;
+            border-radius: 20px;
+            width: 180px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            z-index: 50;
+            display: none;
+        }
+        body.dark .user-dropdown {
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+        .user-menu:hover .user-dropdown {
+            display: block;
+        }
+        .dropdown-item {
+            display: block;
+            padding: 10px 20px;
+            color: #1f2937;
+        }
+        body.dark .dropdown-item {
+            color: #e2e8f0;
+        }
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+        body.dark .dropdown-item:hover {
+            background: #334155;
+        }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .navbar-wrapper {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        @media (max-width: 768px) {
+            .desktop-menu .nav-link, .desktop-menu .auth-buttons {
+                display: none;
+            }
+            .desktop-menu .dark-mode-btn {
+                display: flex;
+            }
+        }
+        @media (min-width: 769px) {
+            .mobile-menu-btn, .mobile-nav {
+                display: none;
+            }
+        }
+        /* footer overrides for dark mode */
+        body.dark .footer {
+            background: linear-gradient(135deg, #0a0f1a 0%, #141e2d 100%);
+            border-top: 1px solid #1e293b;
+        }
+        body.dark .footer-text, body.dark .footer-link, body.dark .footer-list-item {
+            color: #94a3b8;
+        }
+        body.dark .footer-heading {
+            color: #f1f5f9;
+        }
+        body.dark .social-link {
+            background: rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 antialiased">
+
+<!-- Navigation -->
+<nav id="navbar" class="navbar-wrapper">
+    <div class="max-w-7xl mx-auto px-5 py-3">
+        <div class="flex justify-between items-center">
+            <div class="logo-area">
+                <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="140" alt="Admission Solution Logo">
+            </div>
+            
+            <div class="desktop-menu flex items-center gap-6">
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600">Home</a>
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600">About</a>
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600">Colleges</a>
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-200 font-medium hover:text-blue-600">Contact</a>
+                <button id="darkModeToggle" class="dark-mode-btn p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-yellow-300">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div id="authButtons" class="auth-buttons flex gap-3">
+                    <button onclick="showLoginModal()" class="px-4 py-2 rounded-full border border-blue-500 text-blue-600 hover:bg-blue-50 transition dark:text-blue-400 dark:hover:bg-blue-950">Login</button>
+                    <button onclick="showRegisterModal()" class="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition">Register</button>
+                </div>
+                <div id="userMenu" class="user-menu hidden relative">
+                    <button class="flex items-center gap-2">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="user-avatar" alt="User">
+                        <i class="fas fa-chevron-down text-gray-500 text-xs"></i>
+                    </button>
+                    <div class="user-dropdown absolute right-0 mt-2 w-44 rounded-xl shadow-lg bg-white dark:bg-gray-800 border">
+                        <a href="#" class="dropdown-item block px-4 py-2 text-sm">📊 Dashboard</a>
+                        <button onclick="logout()" class="dropdown-item block w-full text-left px-4 py-2 text-sm text-red-500">🚪 Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <button id="mobileMenuBtn" class="mobile-toggle p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+                    <i class="fas fa-bars text-gray-700 dark:text-white"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-nav hidden flex-col mt-3 pb-3 border-t pt-3 dark:border-gray-700">
+            <a href="#" class="mobile-link py-2 text-gray-700 dark:text-gray-200">Home</a>
+            <a href="#" class="mobile-link py-2 text-gray-700 dark:text-gray-200">About</a>
+            <a href="#" class="mobile-link py-2 text-gray-700 dark:text-gray-200">Colleges</a>
+            <a href="#" class="mobile-link py-2 text-gray-700 dark:text-gray-200">Contact</a>
+            <div class="flex gap-3 mt-2">
+                <button onclick="showLoginModal()" class="flex-1 py-2 rounded-full border border-blue-500 text-blue-600">Login</button>
+                <button onclick="showRegisterModal()" class="flex-1 py-2 rounded-full bg-blue-600 text-white">Register</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HELP CENTER MAIN CONTENT -->
+<main>
+    <!-- Hero section -->
+    <section class="hero-section py-16 md:py-20 transition-colors duration-200" style="background: linear-gradient(105deg, #ffffff 0%, #f2f8ff 100%);">
+        <div class="max-w-6xl mx-auto px-5 text-center">
+            <h1 class="hero-title text-3xl md:text-5xl font-extrabold bg-gradient-to-r from-gray-800 to-blue-600 bg-clip-text text-transparent mb-5">How can we help you today?</h1>
+            <p class="hero-desc text-gray-600 dark:text-gray-300 max-w-2xl mx-auto text-lg mb-8">Find answers to your admission questions, application steps, deadlines, and more — crafted for students & counselors.</p>
+            <div class="search-wrapper max-w-xl mx-auto relative">
+                <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="searchInput" placeholder="Search for articles, deadlines, document requirements ..." class="w-full py-4 pl-12 pr-5 rounded-full border border-gray-200 shadow-sm focus:ring-2 focus:ring-blue-300 outline-none dark:bg-gray-800 dark:border-gray-700">
+            </div>
+            <div class="popular-topics flex flex-wrap justify-center gap-3 mt-7">
+                <span class="topic-chip bg-white border px-4 py-2 rounded-full text-sm font-medium cursor-pointer shadow-sm transition" data-filter="application">📄 Application steps</span>
+                <span class="topic-chip bg-white border px-4 py-2 rounded-full text-sm font-medium cursor-pointer shadow-sm transition" data-filter="deadline">⏰ Deadlines</span>
+                <span class="topic-chip bg-white border px-4 py-2 rounded-full text-sm font-medium cursor-pointer shadow-sm transition" data-filter="document">📎 Documents</span>
+                <span class="topic-chip bg-white border px-4 py-2 rounded-full text-sm font-medium cursor-pointer shadow-sm transition" data-filter="scholarship">💰 Scholarships</span>
+                <span class="topic-chip bg-white border px-4 py-2 rounded-full text-sm font-medium cursor-pointer shadow-sm transition" data-filter="visa">🌍 Visa & I-20</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories grid -->
+    <section class="help-categories py-16">
+        <div class="max-w-7xl mx-auto px-5">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800 dark:text-white">📚 Explore by topic</h2>
+                <p class="text-gray-500 dark:text-gray-400 mt-2">Everything you need to navigate your admission journey — step-by-step guides.</p>
+            </div>
+            <div class="categories-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="categoriesGrid"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-section py-16 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-5">
+            <div class="flex flex-wrap gap-10">
+                <div class="flex-1 min-w-[220px]">
+                    <h2 class="text-3xl font-bold text-gray-800 dark:text-white">Frequently asked questions</h2>
+                    <p class="text-gray-500 dark:text-gray-400 mt-3">Quick answers to common admission doubts — from eligibility to offer letter.</p>
+                </div>
+                <div class="flex-2 min-w-[280px]" id="faqAccordion"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <div class="max-w-6xl mx-auto px-5 my-10">
+        <div class="contact-cta bg-gradient-to-r from-blue-900 to-indigo-900 rounded-3xl p-10 text-center text-white">
+            <h3 class="text-2xl md:text-3xl font-bold">Still need personalized guidance?</h3>
+            <p class="text-blue-100 mt-2 mb-6">Our admission experts are ready to assist you with document check, course selection, and university shortlists.</p>
+            <button id="contactSupportBtn" class="bg-white text-blue-900 px-8 py-3 rounded-full font-semibold shadow-lg hover:bg-gray-100 transition inline-flex gap-2 items-center"><i class="fas fa-headset"></i> Talk to support team</button>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #e2e8f0; padding: 3rem 0 0 0; margin-top: auto; border-top: 1px solid rgba(255,255,255,0.08);">
+    <div class="max-w-7xl mx-auto px-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-8 border-b border-gray-700">
+            <div class="text-center md:text-left">
+                <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" class="mx-auto md:mx-0" alt="logo">
+                <p class="text-sm text-gray-400 mt-3">Your trusted partner for college admissions in West Bengal.</p>
+            </div>
+            <div class="footer-links">
+                    <h4 class="footer-heading">Top Exams</h4>
+                   <ul class="footer-list">
+                        <li><a href="https://jeemain.nta.nic.in/" class="footer-link">JEE Mains 2026</a></li>
+                        <li><a href="https://cgat.gov.in/" class="footer-link">CAT 2026</a></li>
+                        <li><a href="https://neet.nta.nic.in/" class="footer-link">NEET 2026</a></li>
+                        <li><a href="https://gate2026.iitg.ac.in/" class="footer-link">GATE 2026</a></li>
+                        <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link">WBJEE 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">JEXPO 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">VOCLATE 2026</a></li>
+                    </ul>
+                </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Support</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="Help_Center.html" class="hover:text-blue-400 transition">Help Center</a></li>
+                    <li><a href="Privacy_Policy.html" class="hover:text-blue-400 transition">Privacy Policy</a></li>
+                    <li><a href="Terms _of _Service.html" class="hover:text-blue-400 transition">Terms of Service</a></li>
+                    <li><a href="FAQs.html" class="hover:text-blue-400 transition">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Services</h4>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li>Admission Guidance</li>
+                    <li>College Selection</li>
+                    <li>Career Counseling</li>
+                    <li>Document Verification</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Follow Us</h4>
+                <div class="flex gap-3 justify-center md:justify-start">
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-facebook-f text-sm"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-twitter text-sm"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-instagram text-sm"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-xs py-6">© 2026 The Admission Solution. All rights reserved.</div>
+    </div>
+</footer>
+
+<!-- Auth Modals -->
+<div id="loginModal" class="modal-overlay">
+    <div class="modal-container">
+        <h3 class="text-xl font-bold mb-4 dark:text-white">Welcome Back</h3>
+        <input type="email" id="loginEmail" placeholder="Email" class="w-full border rounded-xl p-3 mb-3 dark:bg-gray-800 dark:border-gray-600">
+        <input type="password" id="loginPassword" placeholder="Password" class="w-full border rounded-xl p-3 mb-4 dark:bg-gray-800 dark:border-gray-600">
+        <button onclick="fakeLogin()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold">Login</button>
+        <p class="text-center text-sm mt-4 text-gray-500">Demo: any email / click login</p>
+        <button onclick="closeModals()" class="absolute top-4 right-4 text-gray-400"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+<div id="registerModal" class="modal-overlay">
+    <div class="modal-container">
+        <h3 class="text-xl font-bold mb-4 dark:text-white">Create Account</h3>
+        <input type="text" id="regName" placeholder="Full name" class="w-full border rounded-xl p-3 mb-3 dark:bg-gray-800 dark:border-gray-600">
+        <input type="email" id="regEmail" placeholder="Email" class="w-full border rounded-xl p-3 mb-3 dark:bg-gray-800 dark:border-gray-600">
+        <input type="password" id="regPassword" placeholder="Password" class="w-full border rounded-xl p-3 mb-4 dark:bg-gray-800 dark:border-gray-600">
+        <button onclick="fakeRegister()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-semibold">Register</button>
+        <button onclick="closeModals()" class="absolute top-4 right-4 text-gray-400"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+
+<script>
+    // ---------- DATA MODELS (Help Center) ----------
+    const categoriesData = [
+        { id: "application", icon: "fas fa-file-alt", title: "Application Process", description: "Step-by-step guidance for forms, statements, and submission.", articles: ["How to write a standout SOP", "Letters of recommendation guide", "Common app walkthrough"] },
+        { id: "deadline", icon: "fas fa-calendar-alt", title: "Deadlines & Timeline", description: "Stay on track with priority deadlines and decision dates.", articles: ["Early vs Regular decision", "International deadlines 2025", "Scholarship cutoff dates"] },
+        { id: "document", icon: "fas fa-folder-open", title: "Documents & Transcripts", description: "What you need to upload, translate, and certify.", articles: ["Transcript evaluation services", "Passport & photo requirements", "Official test scores"] },
+        { id: "scholarship", icon: "fas fa-trophy", title: "Scholarships & Aid", description: "Merit-based aid, need-based grants, and external funding.", articles: ["Merit scholarships 101", "FAFSA for internationals", "External fellowship database"] },
+        { id: "visa", icon: "fas fa-passport", title: "Visa & Immigration", description: "I-20 process, SEVIS, interview tips.", articles: ["I-20 request timeline", "Visa interview preparation", "Work authorization on F1"] },
+        { id: "tests", icon: "fas fa-chart-line", title: "Standardized Tests", description: "TOEFL, IELTS, GRE, GMAT — score reporting.", articles: ["Test-optional policies", "Sending scores to universities", "IELTS vs TOEFL breakdown"] }
+    ];
+    const faqData = [
+        { question: "What is the minimum GPA required for admission?", answer: "Requirements vary by program, but most undergraduate programs expect a 3.0 GPA equivalent. Our admission calculator can help assess your profile." },
+        { question: "How can I check my application status?", answer: "After submission, you'll receive a portal login within 3–5 business days. Track updates, missing documents, and decision letters there." },
+        { question: "Do you offer application fee waivers?", answer: "Yes! Eligible students can request a fee waiver based on financial need or by attending our virtual admission events." },
+        { question: "What is the typical response time after applying?", answer: "Most decisions are released within 4–6 weeks after the deadline. Early action applicants hear back sooner." },
+        { question: "Can I apply without taking the SAT/ACT?", answer: "Many partner universities follow test-optional policies. Check your target university's requirements in our university match tool." }
+    ];
+
+    let activeFilter = "all";
+    const searchInput = document.getElementById("searchInput");
+    const categoriesGrid = document.getElementById("categoriesGrid");
+
+    function renderCategories() {
+        const searchTerm = searchInput.value.trim().toLowerCase();
+        let filtered = [...categoriesData];
+        if (activeFilter !== "all") filtered = filtered.filter(c => c.id === activeFilter);
+        if (searchTerm) {
+            filtered = filtered.filter(cat => cat.title.toLowerCase().includes(searchTerm) || cat.description.toLowerCase().includes(searchTerm) || cat.articles.some(a => a.toLowerCase().includes(searchTerm)));
+        }
+        if (filtered.length === 0) {
+            categoriesGrid.innerHTML = `<div class="col-span-full text-center py-16 bg-gray-50 dark:bg-gray-800 rounded-2xl"><i class="fas fa-search text-4xl text-gray-400 mb-3"></i><h3 class="text-lg font-semibold dark:text-white">No matching topics found</h3><p class="text-gray-500 dark:text-gray-400">Try adjusting your search.</p></div>`;
+            return;
+        }
+        categoriesGrid.innerHTML = filtered.map(cat => `
+            <div class="category-card bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-sm border hover:shadow-md transition dark:border-gray-700">
+                <div class="card-icon w-12 h-12 bg-blue-50 dark:bg-gray-700 rounded-xl flex items-center justify-center text-blue-600 text-2xl mb-4"><i class="${cat.icon}"></i></div>
+                <h3 class="text-xl font-bold mb-2 text-gray-800 dark:text-white">${cat.title}</h3>
+                <p class="text-gray-500 dark:text-gray-400 text-sm mb-4">${cat.description}</p>
+                <ul class="space-y-2">${cat.articles.map(art => `<li class="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300"><i class="fas fa-circle text-[6px] text-blue-500"></i> <span>${art}</span></li>`).join('')}</ul>
+                <a href="#" class="inline-flex items-center gap-1 text-blue-600 text-sm font-medium mt-4">View all <i class="fas fa-arrow-right text-xs"></i></a>
+            </div>
+        `).join('');
+    }
+
+    function renderFaq() {
+        const faqContainer = document.getElementById("faqAccordion");
+        faqContainer.innerHTML = faqData.map((item, idx) => `
+            <div class="accordion-item bg-gray-50 dark:bg-gray-800 rounded-xl mb-3 border border-gray-100 dark:border-gray-700 transition">
+                <div class="accordion-question flex justify-between items-center p-5 font-semibold cursor-pointer text-gray-800 dark:text-gray-100">
+                    ${item.question}
+                    <i class="fas fa-chevron-down text-blue-500 transition-transform"></i>
+                </div>
+                <div class="accordion-answer text-gray-600 dark:text-gray-300 px-5" style="max-height:0; overflow:hidden;">
+                    <p class="pb-5">${item.answer}</p>
+                </div>
+            </div>
+        `);
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            const qDiv = item.querySelector('.accordion-question');
+            if(qDiv) qDiv.addEventListener('click', (e) => {
+                e.stopPropagation();
+                item.classList.toggle('active');
+            });
+        });
+    }
+
+    function bindFilters() {
+        document.querySelectorAll('.topic-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const val = chip.getAttribute('data-filter');
+                if(activeFilter === val) activeFilter = "all";
+                else activeFilter = val;
+                document.querySelectorAll('.topic-chip').forEach(c => {
+                    c.classList.remove('bg-blue-100', 'border-blue-400', 'dark:bg-blue-900');
+                });
+                if (activeFilter !== "all") {
+                    chip.classList.add('bg-blue-100', 'border-blue-400', 'dark:bg-blue-900');
+                }
+                renderCategories();
+            });
+        });
+        searchInput.addEventListener('input', () => renderCategories());
+    }
+
+    // ----- AUTH & DARK MODE INTEGRATION -----
+    let isLoggedIn = false;
+    function updateAuthUI() {
+        const authDiv = document.getElementById('authButtons');
+        const userMenu = document.getElementById('userMenu');
+        if (isLoggedIn) {
+            authDiv.classList.add('hidden');
+            userMenu.classList.remove('hidden');
+        } else {
+            authDiv.classList.remove('hidden');
+            userMenu.classList.add('hidden');
+        }
+    }
+    window.showLoginModal = () => { document.getElementById('loginModal').classList.add('active'); };
+    window.showRegisterModal = () => { document.getElementById('registerModal').classList.add('active'); };
+    window.closeModals = () => { document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active')); };
+    window.fakeLogin = () => { isLoggedIn = true; updateAuthUI(); closeModals(); alert("✅ Logged in successfully (demo session)."); };
+    window.fakeRegister = () => { isLoggedIn = true; updateAuthUI(); closeModals(); alert("🎉 Registration successful! Welcome to Admission Solution."); };
+    window.logout = () => { isLoggedIn = false; updateAuthUI(); alert("🔓 Logged out successfully."); };
+
+    // Dark mode toggle with full proper working
+    const darkToggle = document.getElementById('darkModeToggle');
+    function setDarkMode(isDark) {
+        if (isDark) {
+            document.body.classList.add('dark');
+            if(darkToggle) darkToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            document.body.classList.remove('dark');
+            if(darkToggle) darkToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') setDarkMode(true);
+    else if (savedTheme === 'light') setDarkMode(false);
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setDarkMode(true);
+    else setDarkMode(false);
+    
+    darkToggle?.addEventListener('click', () => {
+        if (typeof toggleDarkMode === 'function') toggleDarkMode();
+        else setDarkMode(!document.body.classList.contains('dark'));
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // contact support
+    document.getElementById('contactSupportBtn')?.addEventListener('click', () => alert("📩 Our support team typically replies within 2 hours. Email ashishmandal47200@gmail.com or call +91 8918126008"));
+
+    // Initialize Help Center
+    renderCategories();
+    renderFaq();
+    bindFilters();
+    updateAuthUI();
+</script>
+<script src="preloader.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

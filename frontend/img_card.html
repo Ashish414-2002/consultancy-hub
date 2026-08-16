@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>The Admission Solution | College Photo Gallery + College Details</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="preloader.css">
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ========== NAVBAR STYLES (existing robust) ========== */
+    :root {
+      --navbar-bg: #ffffff;
+      --navbar-text: #1a1a2e;
+      --navbar-text-light: #4a4a6a;
+      --navbar-border: #e0e0e0;
+      --primary-color: #0056b3;
+      --primary-hover: #003d82;
+      --dropdown-bg: #ffffff;
+      --dropdown-shadow: rgba(0, 0, 0, 0.1);
+      --avatar-border: #dee2e6;
+      --mobile-bg: #ffffff;
+    }
+    [data-theme="dark"] {
+      --navbar-bg: #1a1a2e;
+      --navbar-text: #ffffff;
+      --navbar-text-light: #b8b8d0;
+      --navbar-border: #2d2d44;
+      --primary-color: #0d6efd;
+      --primary-hover: #0b5ed7;
+      --dropdown-bg: #2d2d44;
+      --dropdown-shadow: rgba(0, 0, 0, 0.3);
+      --avatar-border: #3d3d5c;
+      --mobile-bg: #1a1a2e;
+    }
+    .navbar-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--navbar-bg);
+      box-shadow: 0 2px 10px var(--dropdown-shadow);
+      transition: all 0.3s ease;
+    }
+    .navbar-container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+    .navbar-inner { display: flex; justify-content: space-between; align-items: center; min-height: 70px; }
+    .logo-area img { height: auto; width: 130px; display: block; }
+    .desktop-menu { display: flex; align-items: center; gap: 24px; }
+    .nav-link { color: var(--navbar-text); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .nav-link:hover { color: var(--primary-color); }
+    .dark-mode-btn { background: none; border: none; cursor: pointer; font-size: 18px; color: var(--navbar-text); padding: 8px; border-radius: 50%; }
+    .auth-buttons { display: flex; gap: 12px; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary-color); color: var(--primary-color); padding: 8px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+    .btn-primary { background-color: var(--primary-color); border: none; color: white; padding: 8px 20px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+    .user-menu { position: relative; }
+    .user-menu-btn { display: flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; }
+    .user-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .user-dropdown { position: absolute; top: 100%; right: 0; background-color: var(--dropdown-bg); border-radius: 12px; min-width: 180px; opacity: 0; visibility: hidden; transition: 0.2s; }
+    .user-menu:hover .user-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-item { display: block; padding: 12px 20px; color: var(--navbar-text); text-decoration: none; }
+    .hidden { display: none !important; }
+    .mobile-menu-btn { display: none; }
+    .mobile-toggle { background: none; border: none; font-size: 24px; color: var(--navbar-text); cursor: pointer; }
+    .mobile-nav { position: fixed; top: 70px; left: 0; right: 0; background-color: var(--mobile-bg); padding: 16px 24px; z-index: 999; transform: translateX(-100%); transition: transform 0.3s; }
+    .mobile-nav.active { transform: translateX(0); }
+    .mobile-links { display: flex; flex-direction: column; gap: 12px; }
+    @media (max-width: 767px) { .desktop-menu { display: none; } .mobile-menu-btn { display: block; } }
+
+    /* gallery main */
+    .gallery-wrapper { max-width: 1400px; margin: 0 auto; padding: 2rem 1.5rem 4rem; flex: 1; }
+    .project-header { text-align: center; margin-bottom: 3rem; }
+    .project-badge { background: linear-gradient(135deg, #1e3c72, #2a5298); padding: 0.4rem 1.2rem; border-radius: 40px; font-weight: 600; color: white; display: inline-block; margin-bottom: 1rem; }
+    h1 { font-size: 2.8rem; font-weight: 700; background: linear-gradient(145deg, #0f2b3d, #1b4a6e); background-clip: text; -webkit-background-clip: text; color: transparent; }
+    .subhead { font-size: 1.1rem; color: #334155; border-bottom: 2px solid #e2e8f0; display: inline-block; padding-bottom: 0.3rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin: 2.5rem 0; }
+
+    /* photo card */
+    .photo-card { background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px -12px rgba(0,0,0,0.1); transition: all 0.3s ease; cursor: pointer; }
+    .photo-card:hover { transform: translateY(-6px); box-shadow: 0 25px 40px -14px rgba(0,0,0,0.2); }
+    .img-container { aspect-ratio: 4 / 3; background: #eef2ff; overflow: hidden; }
+    .img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .photo-card:hover .img-container img { transform: scale(1.03); }
+    .photo-info { padding: 1.3rem 1.2rem 1.2rem; }
+    .location-name { font-size: 1.35rem; font-weight: 700; color: #0c4a6e; display: flex; align-items: center; gap: 8px; }
+    .photo-caption { font-size: 0.85rem; color: #475569; margin-top: 8px; border-left: 3px solid #3b82f6; padding-left: 10px; }
+    .click-hint { margin-top: 10px; font-size: 0.8rem; font-weight: 600; color: #3b82f6; background: #eef2ff; display: inline-block; padding: 0.2rem 0.8rem; border-radius: 20px; }
+
+    /* ========== COLLEGE DETAILS MODAL (4 cards) ========== */
+    .college-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .college-modal.active { display: flex; animation: fadeIn 0.2s; }
+    .modal-container {
+      max-width: 1200px;
+      width: 100%;
+      max-height: 90vh;
+      background: var(--navbar-bg);
+      border-radius: 32px;
+      overflow-y: auto;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.4);
+      position: relative;
+      padding: 1.8rem;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--navbar-border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .modal-header h2 { font-size: 1.8rem; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+    .close-modal-btn { background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--navbar-text); transition: 0.2s; }
+    .close-modal-btn:hover { color: #ef4444; transform: scale(1.1); }
+    .college-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .college-card-detail {
+      background: var(--navbar-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid var(--navbar-border);
+      transition: transform 0.2s;
+    }
+    .college-card-detail:hover { transform: translateY(-5px); }
+    .college-img {
+      height: 160px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .college-img img { width: 100%; height: 100%; object-fit: cover; }
+    .college-info { padding: 1rem 1.2rem 1.2rem; }
+    .college-name { font-weight: 800; font-size: 1.2rem; color: #0f172a; margin-bottom: 0.5rem; text-align: center; }
+    .college-desc { font-size: 0.85rem; color: #475569; margin: 0.5rem 0; line-height: 1.4; }
+    .college-badge { background: #e6f0ff; color: #0056b3; padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; display: inline-block; margin-top: 8px; }
+    .college-btn-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.75rem;
+    }
+    .visit-website-btn {
+      background: linear-gradient(95deg, #0056b3, #0a6bc2);
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0,86,179,0.2);
+      width: 100%;
+      justify-content: center;
+    }
+    .visit-website-btn i { font-size: 0.85rem; transition: transform 0.2s; }
+    .visit-website-btn:hover { background: linear-gradient(95deg, #003d82, #0056b3); transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,86,179,0.25); }
+    .visit-website-btn:active { transform: translateY(1px); }
+    @media (max-width: 640px) {
+      .modal-container { padding: 1rem; }
+      .modal-header h2 { font-size: 1.3rem; }
+      .college-grid-4 { gap: 1rem; }
+      .college-img { height: 140px; }
+      .college-name { font-size: 0.95rem; }
+      .visit-website-btn { padding: 0.5rem 1rem; font-size: 0.75rem; }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* lightbox */
+    .lightbox { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.94); z-index:1500; justify-content:center; align-items:center; cursor:pointer; }
+    .lightbox.active { display: flex; }
+    .lightbox-content { max-width: 90vw; max-height: 85vh; background:#0f172a; border-radius: 24px; overflow: hidden; position: relative; }
+    .lightbox-content img { width:100%; max-height:75vh; object-fit:contain; }
+    .lightbox-caption { text-align: center; color: white; padding: 12px; background: rgba(0,0,0,0.6); font-size: 0.9rem; }
+    .close-lightbox { position: absolute; top:16px; right:24px; font-size:2rem; color:white; background:rgba(0,0,0,0.5); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; }
+    .footer {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0;
+      padding: 3.5rem 0 0 0;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.3s;
+    }
+    body.dark-mode .footer {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+    }
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand img { margin-bottom: 0.8rem; max-width: 130px; }
+    .footer-text { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
+    .footer-heading { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; color: white; position: relative; display: inline-block; }
+    .footer-heading:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 2rem; height: 2px; background: #2c7da0; border-radius: 2px; }
+    .footer-list { list-style: none; padding: 0; margin: 0; }
+    .footer-list li { margin-bottom: 0.6rem; }
+    .footer-link { color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.2s; }
+    .footer-link:hover { color: #3b82f6; transform: translateX(3px); display: inline-block; }
+    .footer-list-item { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.6rem; cursor: default; }
+    .social-icons { display: flex; gap: 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+    .social-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 50%; color: #cbd5e1; transition: all 0.3s; text-decoration: none; }
+    .social-link:hover { background: #2c7da0; color: white; transform: translateY(-3px); }
+    .footer-copyright { text-align: center; padding: 1.2rem 0; font-size: 0.75rem; color: #64748b; }
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: repeat(2,1fr); gap: 1.8rem; text-align: center; }
+      .footer-brand { grid-column: span 2; text-align: center; }
+      .footer-heading:after { left: 50%; transform: translateX(-50%); }
+      .footer-list { text-align: center; }
+      .social-icons { justify-content: center; }
+    }
+    @media (max-width: 640px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: span 1; }
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1100;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-btn:hover { transform: scale(1.08); background: #20b859; }
+  </style>
+</head>
+<body>
+
+<!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/918918126008" target="_blank" class="whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<nav id="navbar" class="navbar-wrapper">
+  <div class="navbar-container">
+    <div class="navbar-inner">
+      <div class="logo-area"><img src="https://agl.ac/wp-content/uploads/2025/10/Admission-Group-AG-Logo.png" width="120" alt="">
+      <div class="desktop-menu">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Colleges</a>
+        <a href="#" class="nav-link">Contact</a>
+        <a href="photo_gallery.html" class="nav-link">Photo Gallery</a>
+        <button id="darkModeToggle" class="dark-mode-btn"><i class="fas fa-moon"></i></button>
+        <div id="authButtons" class="auth-buttons"><button onclick="alert('Login demo')" class="btn-outline">Login</button><button onclick="alert('Register demo')" class="btn-primary">Register</button></div>
+        <div id="userMenu" class="user-menu hidden"><button class="user-menu-btn"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="user-avatar"><i class="fas fa-chevron-down"></i></button><div class="user-dropdown"><a href="#" class="dropdown-item">Dashboard</a><button class="dropdown-item logout-btn">Logout</button></div></div>
+      </div>
+      <div class="mobile-menu-btn"><button id="mobileMenuBtn" class="mobile-toggle"><i class="fas fa-bars"></i></button></div>
+    </div>
+  </div>
+  <div id="mobileMenu" class="mobile-nav"><div class="mobile-links"><a href="#" class="mobile-link">Home</a><a href="#" class="mobile-link">About</a><a href="#" class="mobile-link">Colleges</a><a href="#" class="mobile-link">Contact</a><a href="photo_gallery.html" class="mobile-link">Photo Gallery</a><button onclick="alert('Login')" class="mobile-login">Login</button><button onclick="alert('Register')" class="mobile-register">Register</button></div></div>
+</nav>
+
+<div class="gallery-wrapper">
+  <div class="project-header">
+    <div class="project-badge">✦ Admission Open 2026-27 ✦</div>
+    <h1>Photo Gallery</h1>
+    <div class="subhead">Higher Education Institutions of West Bengal at a Glance</div>
+  </div>
+  <div id="galleryGrid" class="gallery-grid"></div>
+</div>
+
+<!-- College Details Modal -->
+<div id="collegeModal" class="college-modal">
+  <div class="modal-container">
+    <div class="modal-header">
+      <h2><span id="modalLocationName">...</span> – Top Institutions</h2>
+      <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+    </div>
+    <div id="collegeCardsGrid" class="college-grid-4"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-content">
+    <span class="close-lightbox">&times;</span>
+    <img id="lightboxImg" src="">
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="Admission Solution Logo">
+        <p class="footer-text">Empowering students across West Bengal with ethical admission guidance and career clarity.</p>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-heading">Top Exams</h4>
+        <ul class="footer-list">
+          <li><a href="https://jeemain.nta.nic.in/" class="footer-link" target="_blank">JEE Mains 2026</a></li>
+          <li><a href="https://cgat.gov.in/" class="footer-link" target="_blank">CAT 2026</a></li>
+          <li><a href="https://neet.nta.nic.in/" class="footer-link" target="_blank">NEET 2026</a></li>
+          <li><a href="https://gate2026.iitg.ac.in/" class="footer-link" target="_blank">GATE 2026</a></li>
+          <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link" target="_blank">WBJEE 2026</a></li>
+          <li><a href="https://webscte.co.in/" class="footer-link" target="_blank">JEXPO 2026</a></li>
+          <li><a href="https://webscte.co.in/" class="footer-link" target="_blank">VOCLATE 2026</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-heading">Support</h4>
+        <ul class="footer-list">
+          <li><a href="#" class="footer-link">Help Center</a></li>
+          <li><a href="#" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#" class="footer-link">Terms of Service</a></li>
+          <li><a href="#" class="footer-link">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4 class="footer-heading">Services</h4>
+        <ul class="footer-list">
+          <li class="footer-list-item">Admission Guidance</li>
+          <li class="footer-list-item">College Selection</li>
+          <li class="footer-list-item">Career Counseling</li>
+          <li class="footer-list-item">Document Verification</li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h4 class="footer-heading">Follow Us</h4>
+        <div class="social-icons">
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-copyright">
+      <p>&copy; 2026 The Admission Solution — All rights reserved. Your privacy is respected.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- FIXED GALLERY DATA (unique items, no duplicate IDs) ----------
+  const galleryData = [
+    { id: "alp1", location: "Alipurduar", imgUrl: "https://alipurduartourism.com/wp-content/uploads/2022/09/SUPRIYO-RAY-SARKAR-1.jpg", caption: "Scenic gateway to higher education in eastern foothills." },
+    { id: "bnk1", location: "Bankura", imgUrl: "https://www.scrolldroll.com/wp-content/uploads/2022/02/Bankura_places-to-visit-in-west-bengal-scaled.jpg", caption: "Heritage & emerging technical institutes." },
+    { id: "brb1", location: "Birbhum", imgUrl: "https://static.wixstatic.com/media/478e4e_bcc990364d6e47e787a53cea523d2ba8~mv2.jpg", caption: "Cultural heart with renowned teacher training colleges." },
+    { id: "cooch1", location: "Cooch Behar", imgUrl: "https://vistapointe.net/images/cooch-behar-palace-3.jpg", caption: "Royal legacy meets modern degree colleges." },
+    { id: "kol1", location: "Kolkata", imgUrl: "https://c.ndtvimg.com/2026-01/rt236fh8_kolkata_625x300_29_January_26.jpg", caption: "Metropolitan hub of premier private universities." },
+    { id: "dakshin1", location: "Dakshin Dinajpur", imgUrl: "https://temple.yatradham.org/public/Product/temple/temple_fPSil6S8_202408151243490.jpg", caption: "Rising centers for arts & science." },
+    { id: "darj1", location: "Darjeeling", imgUrl: "https://picsum.photos/id/29/600/450", caption: "Hill station with reputed management institutes." },
+    { id: "howrah1", location: "Howrah", imgUrl: "https://wallpapers.com/images/hd/kolkata-howrah-bridge-tgu5jpy9dw3gngq1.jpg", caption: "Industrial belt with top engineering colleges." },
+    { id: "malda1", location: "Malda", imgUrl: "https://alipurduartourism.com/wp-content/uploads/2022/09/SUPRIYO-RAY-SARKAR-1.jpg", caption: "Gateway to historical education hubs." },
+    { id: "murshidabad1", location: "Murshidabad", imgUrl: "https://www.scrolldroll.com/wp-content/uploads/2022/02/Bankura_places-to-visit-in-west-bengal-scaled.jpg", caption: "Heritage & emerging technical institutes." },
+    { id: "nadia1", location: "Nadia", imgUrl: "https://static.wixstatic.com/media/478e4e_bcc990364d6e47e787a53cea523d2ba8~mv2.jpg", caption: "Cultural & educational prominence." },
+    { id: "north24", location: "North 24 Parganas", imgUrl: "https://vistapointe.net/images/cooch-behar-palace-3.jpg", caption: "Suburban educational growth corridor." },
+    { id: "south24", location: "South 24 Parganas", imgUrl: "https://c.ndtvimg.com/2026-01/rt236fh8_kolkata_625x300_29_January_26.jpg", caption: "Coastal district with new institutions." },
+    { id: "purulia1", location: "Purulia", imgUrl: "https://temple.yatradham.org/public/Product/temple/temple_fPSil6S8_202408151243490.jpg", caption: "Mineral-rich region with academic expansion." }
+  ];
+
+  // Comprehensive college dataset (fixed duplicates, added websites where available)
+  const collegesByLocation = {
+    "Alipurduar": [
+      { name: "Alipurduar Ashutosh B.Ed. College", image: "https://alipurduarashutoshbedcollege.net/Uploads/Master/200220190155logo.png", website: "http://alipurduarashutoshbedcollege.net" },
+      { name: "Alipurduar Mahila Mahavidyalaya", image: "https://cache.careers360.mobi/media/colleges/social-media/logo/Logo_of_Alipurduar_Mahila_Mahavidyalaya_Alipurduar_Logo.png", website: "#" },
+      { name: "Nurul Islam College of Pharmacy", image: "https://cache.careers360.mobi/media/colleges/social-media/logo/Logo_53l0ytt.jpg", website: "#" },
+      { name: "Falakata B ED College", image: "https://tse3.mm.bing.net/th/id/OIP.Dk8dkmoJmKkTL9pQ9tlb3gAAAA?pid=Api&P=0&h=180", website: "#" }
+    ],
+    "Bankura": [
+      { name: "Bankura Unnayani Institute Of Engineering", image: "https://images.shiksha.com/mediadata/images/1727939570phph0gYhX.jpeg", website: "https://buie.ac.in" },
+      { name: "ICIS College BANKURA", image: "https://tse3.mm.bing.net/th/id/OIP.KRIxheLnD0mYG-UF_FBvxAAAAA?pid=Api&P=0&h=180", website: "#" },
+      { name: "Belarani Institute of Nursing", image: "https://tse3.mm.bing.net/th/id/OIP.hEowkOtlJr5R2l5xoDakYQAAAA?pid=Api&P=0&h=180", website: "#" },
+      { name: "Nakshatra Institute of Nursing", image: "https://tse1.mm.bing.net/th/id/OIP.M5HOjyD14MIseh9Mmsf9pAHaHl?pid=Api&P=0&h=180", website: "#" }
+    ],
+    "Birbhum": [
+      { name: "Mrinalini Devi College of Nursing", image: "https://tse1.mm.bing.net/th/id/OIP.PlzogtK69qPihi0TJJamXwAAAA?pid=Api&P=0&h=180", website: "#" },
+      { name: "Seacom Skills University", image: "https://tse1.mm.bing.net/th/id/OIP.hf5X6iF-S2IGbg9717k2IwAAAA?pid=Api&P=0&h=180", website: "https://seacomskillsuniversity.ac.in" },
+      { name: "Santiniketan Nursing Institute", image: "https://tse4.mm.bing.net/th/id/OIP.43Q_I5b9YPTYGROYTcohSAAAAA?pid=Api&P=0&h=180", website: "#" },
+      { name: "Sainthia Nursing Institute", image: "https://tse4.mm.bing.net/th/id/OIP._8KlL2FmcSQn1_pWazKjXQHaHP?pid=Api&P=0&h=180", website: "#" }
+    ],
+    "Kolkata": [
+      { name: "St. Xavier's University", image: "https://tse2.mm.bing.net/th/id/OIP.5Ww48tzeT6ZR0iOYfktTFAHaI0?pid=Api&P=0&h=180", website: "https://www.sxuk.edu.in/" },
+      { name: "Heritage Institute of Technology", image: "https://tse1.mm.bing.net/th/id/OIP.cnQkIjapPtHEIftEdHIhJQAAAA?pid=Api&P=0&h=180", website: "https://heritageit.edu/" },
+      { name: "Techno India University", image: "https://tse4.mm.bing.net/th/id/OIP.q0bbGjurePdOyEWu_XShGgAAAA?pid=Api&P=0&h=180", website: "https://www.technoindiauniversity.ac.in/" },
+      { name: "Amity University Kolkata", image: "https://f2.leadsquaredcdn.com/t/t20210525164438/content/common/images/Amity%20Kolkata%20Blue%20logo.png", website: "https://amity.edu/kolkata/" }
+    ],
+    "Darjeeling": [
+      { name: "Darjeeling Hill Institute of Technology & Management", image: "https://tse3.mm.bing.net/th/id/OIP.rAP-VESguAzuGv0SAU4ADgHaHa?pid=Api&P=0&h=180", website: "#" },
+      { name: "Indian Institute of Legal Studies", image: "https://lawbhoomi.com/law-college-search/wp-content/uploads/2022/09/Indian-Institute-of-Legal-Studies-Shimla.jpg", website: "#" },
+      { name: "St. Joseph's College", image: "https://tse1.mm.bing.net/th/id/OIP.S9FAVFGJpo7Nqek8SUHXlgHaG4?pid=Api&P=0&h=180", website: "#" },
+      { name: "Inspiria Knowledge Campus", image: "https://images.shiksha.com/mediadata/images/1694536141phpnB1eby.jpeg", website: "https://inspiria.edu.in" }
+    ]
+  };
+  
+  function getCollegesForLocation(location) {
+    if (collegesByLocation[location]) return collegesByLocation[location];
+    return [
+      { name: `${location} Model College`, image: "https://images.pexels.com/photos/256541/pexels-photo-256541.jpeg", website: "#" },
+      { name: `${location} Institute of Technology`, image: "https://images.pexels.com/photos/267885/pexels-photo-267885.jpeg", website: "#" },
+      { name: `${location} Women's College`, image: "https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg", website: "#" },
+      { name: `${location} Evening College`, image: "https://images.pexels.com/photos/262347/pexels-photo-262347.jpeg", website: "#" }
+    ];
+  }
+
+  function renderGallery() {
+    const container = document.getElementById('galleryGrid');
+    if (!container) return;
+    let html = '';
+    galleryData.forEach(item => {
+      html += `
+        <div class="photo-card" data-location="${item.location}">
+          <div class="img-container"><img src="${item.imgUrl}" alt="${item.location}" loading="lazy" onerror="this.src='https://picsum.photos/id/13/600/450'"></div>
+          <div class="photo-info">
+            <div class="location-name"><i class="fas fa-map-marker-alt"></i> ${item.location}</div>
+            <div class="click-hint"><i class="fas fa-graduation-cap"></i> View Colleges →</div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    document.querySelectorAll('.photo-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        const location = card.getAttribute('data-location');
+        if (location) showCollegeModal(location);
+      });
+    });
+  }
+
+  function showCollegeModal(location) {
+    const modal = document.getElementById('collegeModal');
+    const modalLocationSpan = document.getElementById('modalLocationName');
+    const cardsGrid = document.getElementById('collegeCardsGrid');
+    if (!modal || !cardsGrid) return;
+    modalLocationSpan.innerText = location;
+    const colleges = getCollegesForLocation(location);
+    let cardsHtml = '';
+    colleges.slice(0, 4).forEach(col => {
+      const safeUrl = col.website && col.website !== "#" ? col.website : "#";
+      cardsHtml += `
+        <div class="college-card-detail">
+          <div class="college-img"><img src="${col.image}" alt="${col.name}" onerror="this.src='https://images.pexels.com/photos/207691/pexels-photo-207691.jpeg'"></div>
+          <div class="college-info">
+            <div class="college-name">${col.name}</div>
+            <div class="college-btn-wrapper">
+              <button class="visit-website-btn" data-url="${safeUrl}"><i class="fas fa-external-link-alt"></i> Visit Website</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    cardsGrid.innerHTML = cardsHtml;
+    document.querySelectorAll('.visit-website-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const url = btn.getAttribute('data-url');
+        if (url && url !== "#") window.open(url, '_blank', 'noopener,noreferrer');
+        else alert("Official website link coming soon. Stay tuned!");
+      });
+    });
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCollegeModal() {
+    const modal = document.getElementById('collegeModal');
+    if (modal) modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Lightbox functionality
+  function initLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const captionEl = document.getElementById('lightboxCaption');
+    const closeBtn = document.querySelector('.close-lightbox');
+    window.openLightbox = (src, caption) => {
+      lightboxImg.src = src;
+      captionEl.innerText = caption || '';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+    window.closeLightbox = () => {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+    if(closeBtn) closeBtn.addEventListener('click', window.closeLightbox);
+    if(lightbox) lightbox.addEventListener('click', (e) => { if(e.target === lightbox) window.closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if(e.key==='Escape' && lightbox.classList.contains('active')) window.closeLightbox(); });
+  }
+
+  // Mobile menu toggle
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if(mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+  }
+
+  // Dark mode fix
+  const darkToggle = document.getElementById('darkModeToggle');
+  if(darkToggle) {
+    darkToggle.addEventListener('click', () => {
+      if(document.body.getAttribute('data-theme') === 'dark') {
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.body.setAttribute('data-theme', 'dark');
+      }
+    });
+  }
+
+  // Modal close events
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  if(closeModalBtn) closeModalBtn.addEventListener('click', closeCollegeModal);
+  const modalOverlay = document.getElementById('collegeModal');
+  if(modalOverlay) modalOverlay.addEventListener('click', (e) => { if(e.target === modalOverlay) closeCollegeModal(); });
+
+  renderGallery();
+  initLightbox();
+</script>
+<script src="preloader.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

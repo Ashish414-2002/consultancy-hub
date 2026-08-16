@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | WB College Consultancy</title>
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('theme-dark');})();</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="nav-styles.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="preloader.css">
+</head>
+<body data-page="dashboard">
+    <nav class="navbar-wrapper"><div class="navbar-container"><div class="navbar-inner"><div class="logo-area"><a href="index.html"><img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="Logo"></a></div><div class="desktop-menu"><a href="index.html" class="nav-link">Home</a><a href="colleges.html" class="nav-link">Colleges</a><a href="dashboard.html" class="nav-link active">Dashboard</a><button id="darkModeToggle" class="dark-mode-btn" type="button"><i class="fas fa-moon"></i></button><div id="authButtons" class="auth-buttons"><button type="button" onclick="showLoginModal()" class="btn-outline">Login</button></div><div id="userMenu" class="user-menu hidden"><button class="user-menu-btn" type="button"><img src="img/Img ashishh.jpg" class="user-avatar" alt="User"></button><div class="user-dropdown"><button type="button" onclick="logout()" class="dropdown-item logout-btn">Logout</button></div></div></div></div></div></nav>
+
+    <section class="page-section"><div class="page-container">
+        <div style="text-align:center;margin-bottom:2rem;"><h1 class="page-title">My Dashboard</h1><p class="page-subtitle">Track your college applications</p></div>
+        <p id="dashboardLoading" class="status-message">Loading applications...</p>
+        <p id="applicationsEmpty" class="status-message hidden">You have not submitted any applications yet. <a href="colleges.html">Browse colleges</a></p>
+        <div id="applicationsList"></div>
+    </div></section>
+
+    <div id="loginModal" class="modal hidden"><div class="modal-content"><div class="modal-header"><h3 class="modal-title">Login</h3><button type="button" onclick="closeModal('loginModal')" class="modal-close"><i class="fas fa-times"></i></button></div><form id="loginForm" class="modal-form"><input type="email" id="loginEmail" class="modal-input" placeholder="Email" required><input type="password" id="loginPassword" class="modal-input" placeholder="Password" required><button type="submit" class="modal-submit">Login</button></form></div></div>
+
+    <script src="preloader.js"></script>
+    <script src="theme.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

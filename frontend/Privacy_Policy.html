@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Admission Solution</title>
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.body.classList.add('dark-mode','dark-mode-bg');})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="preloader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1;
+        }
+        .privacy-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+        .privacy-header {
+            background: linear-gradient(125deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 3rem 2.5rem;
+            color: white;
+        }
+        .privacy-content {
+            padding: 2.5rem 2.8rem;
+        }
+        .section {
+            margin-bottom: 2.2rem;
+        }
+        .section h2 {
+            color: #1e293b;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid #e0e7ff;
+            letter-spacing: -0.3px;
+        }
+        .section h3 {
+            color: #0f172a;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.6rem 0;
+        }
+        .section p, .section li {
+            color: #334155;
+            line-height: 1.65;
+            font-size: 0.98rem;
+        }
+        .section ul {
+            margin-left: 1.2rem;
+            margin-bottom: 1rem;
+            list-style-type: none;
+        }
+        .section li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.6rem;
+        }
+        .section li i {
+            width: 1.3rem;
+            margin-top: 0.2rem;
+            color: #6366f1;
+        }
+        .contact-block {
+            background: #f8fafc;
+            padding: 1.6rem;
+            border-radius: 24px;
+            border-left: 5px solid #4f46e5;
+            margin-top: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4338ca;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            margin-left: 0.65rem;
+            vertical-align: middle;
+        }
+        .highlight-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 16px;
+        }
+        @media (max-width: 768px) {
+            .privacy-content {
+                padding: 1.8rem;
+            }
+            .privacy-header {
+                padding: 2rem 1.5rem;
+            }
+            .section h2 {
+                font-size: 1.4rem;
+            }
+            .section li {
+                font-size: 0.9rem;
+            }
+        }
+       /* ============================================
+   NAVBAR STYLES - FULLY RESPONSIVE
+   Includes: Desktop, Tablet, Mobile, Dark Mode, User Menu
+   ============================================ */
+
+/* Base Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light Mode Colors */
+    --navbar-bg: #ffffff;
+    --navbar-text: #1a1a2e;
+    --navbar-text-light: #4a4a6a;
+    --navbar-border: #e0e0e0;
+    --primary-color: #0056b3;
+    --primary-hover: #003d82;
+    --secondary-color: #6c757d;
+    --secondary-hover: #5a6268;
+    --dropdown-bg: #ffffff;
+    --dropdown-shadow: rgba(0, 0, 0, 0.1);
+    --avatar-border: #dee2e6;
+    --mobile-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Colors */
+    --navbar-bg: #1a1a2e;
+    --navbar-text: #ffffff;
+    --navbar-text-light: #b8b8d0;
+    --navbar-border: #2d2d44;
+    --primary-color: #0d6efd;
+    --primary-hover: #0b5ed7;
+    --secondary-color: #6c757d;
+    --secondary-hover: #5c636a;
+    --dropdown-bg: #2d2d44;
+    --dropdown-shadow: rgba(0, 0, 0, 0.3);
+    --avatar-border: #3d3d5c;
+    --mobile-bg: #1a1a2e;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Wrapper */
+.navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--navbar-bg);
+    box-shadow: 0 2px 10px var(--dropdown-shadow);
+    transition: all 0.3s ease;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70px;
+}
+
+/* Logo Area */
+.logo-area {
+    flex-shrink: 0;
+}
+
+.logo-area img {
+    height: auto;
+    width: 130px;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logo-area img:hover {
+    transform: scale(1.02);
+}
+
+/* Desktop Menu */
+.desktop-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color 0.2s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Dark Mode Button */
+.dark-mode-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--navbar-text);
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark-mode-btn:hover {
+    background-color: var(--navbar-border);
+    transform: rotate(15deg);
+}
+
+/* Auth Buttons */
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* User Menu */
+.user-menu {
+    position: relative;
+}
+
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 30px;
+    transition: background-color 0.2s ease;
+}
+
+.user-menu-btn:hover {
+    background-color: var(--navbar-border);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--avatar-border);
+}
+
+.user-menu-btn i {
+    color: var(--navbar-text);
+    font-size: 12px;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background-color: var(--dropdown-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--dropdown-shadow);
+    min-width: 180px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+.user-menu:hover .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: block;
+    padding: 12px 20px;
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+    text-align: left;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: var(--navbar-border);
+}
+
+.logout-btn {
+    color: #dc3545;
+}
+
+.logout-btn:hover {
+    background-color: #dc354510;
+}
+
+/* Hidden utility */
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+}
+
+.mobile-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--navbar-text);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.mobile-toggle:hover {
+    background-color: var(--navbar-border);
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: var(--mobile-bg);
+    box-shadow: 0 4px 12px var(--dropdown-shadow);
+    padding: 16px 24px;
+    z-index: 999;
+    transition: transform 0.3s ease;
+}
+
+.mobile-nav.hidden {
+    transform: translateX(-100%);
+}
+
+.mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-link {
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--navbar-border);
+    transition: color 0.2s ease;
+}
+
+.mobile-link:hover {
+    color: var(--primary-color);
+    padding-left: 8px;
+}
+
+.mobile-login,
+.mobile-register {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 4px;
+}
+
+.mobile-login {
+    background: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.mobile-register {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+    .navbar-container {
+        padding: 0 20px;
+    }
+    
+    .desktop-menu {
+        gap: 16px;
+    }
+    
+    .nav-link {
+        font-size: 14px;
+    }
+    
+    .btn-outline,
+    .btn-primary {
+        padding: 6px 16px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile (up to 767px) */
+@media (max-width: 767px) {
+    .desktop-menu {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .navbar-container {
+        padding: 0 16px;
+    }
+    
+    .navbar-inner {
+        min-height: 60px;
+    }
+    
+    .logo-area img {
+        width: 100px;
+    }
+    
+    /* Improve mobile dropdown visibility */
+    .mobile-nav {
+        top: 60px;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+    
+    .mobile-link {
+        font-size: 15px;
+        padding: 12px 0;
+    }
+    
+    .mobile-login,
+    .mobile-register {
+        text-align: center;
+        margin-top: 8px;
+    }
+}
+
+/* Small Mobile (up to 480px) */
+@media (max-width: 480px) {
+    .navbar-container {
+        padding: 0 12px;
+    }
+    
+    .logo-area img {
+        width: 90px;
+    }
+    
+    .mobile-toggle {
+        font-size: 20px;
+    }
+    
+    .mobile-nav {
+        padding: 12px 20px;
+    }
+    
+    .mobile-link {
+        font-size: 14px;
+        padding: 10px 0;
+    }
+}
+
+/* ============================================
+   ANIMATIONS & UTILITIES
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-nav:not(.hidden) {
+    animation: fadeIn 0.2s ease;
+}
+
+/* Scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   DARK MODE SPECIFIC OVERRIDES
+   ============================================ */
+
+[data-theme="dark"] .user-dropdown {
+    border: 1px solid var(--navbar-border);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: #3d3d5c;
+}
+
+[data-theme="dark"] .mobile-nav {
+    border-top: 1px solid var(--navbar-border);
+}
+
+/* Ensure Font Awesome icons are properly styled */
+.fas,
+.far {
+    font-size: inherit;
+}
+
+/* Optional: Smooth transition for theme switching */
+.navbar-wrapper,
+.desktop-menu,
+.mobile-nav,
+.user-dropdown {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+             /* ========================================
+   FOOTER STYLES - FULLY RESPONSIVE
+   ======================================== */
+
+/* Base Footer Styles */
+.footer {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+    padding: 4rem 0 0 0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin-top: auto;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Container */
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Footer Grid - Desktop (5 columns) */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Brand Section */
+.footer-brand img {
+    display: block;
+    margin-bottom: 1rem;
+    max-width: 100%;
+    height: auto;
+}
+
+.footer-text {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin-top: 0.75rem;
+}
+
+/* Headings */
+.footer-heading {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-heading:after {
+    content: '';
+    position: absolute;
+    bottom: -0.5rem;
+    left: 0;
+    width: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+}
+
+/* Lists */
+.footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-list li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: all 0.25s ease;
+    display: inline-block;
+}
+
+.footer-link:hover {
+    color: #3b82f6;
+    transform: translateX(4px);
+}
+
+.footer-list-item {
+    color: #94a3b8;
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+    transition: color 0.25s ease;
+    cursor: default;
+}
+
+.footer-list-item:hover {
+    color: #3b82f6;
+}
+
+/* Social Icons */
+.footer-social {
+    text-align: left;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 1.125rem;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+}
+
+/* Copyright */
+.footer-copyright {
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.footer-copyright p {
+    margin: 0;
+}
+
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* Tablet Landscape (1024px and below) */
+@media (max-width: 1024px) {
+    .footer-container {
+        padding: 0 1.5rem;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .footer-brand {
+        grid-column: span 2;
+        text-align: center;
+    }
+    
+    .footer-brand img {
+        margin: 0 auto 1rem auto;
+    }
+    
+    .footer-text {
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .footer-heading:after {
+        left: 0;
+    }
+    
+    .footer-social {
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .footer-heading {
+        display: block;
+        text-align: center;
+    }
+    
+    .footer-heading:after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .footer-list {
+        text-align: center;
+    }
+    
+    .footer-link:hover {
+        transform: translateX(0) translateY(-2px);
+    }
+}
+
+/* Tablet Portrait (768px and below) */
+@media (max-width: 768px) {
+    .footer {
+        padding: 3rem 0 0 0;
+    }
+    
+    .footer-container {
+        padding: 0 1.25rem;
+    }
+    
+    .footer-grid {
+        gap: 1.75rem;
+    }
+    
+    .footer-heading {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .footer-text {
+        font-size: 0.813rem;
+    }
+    
+    .footer-link, .footer-list-item {
+        font-size: 0.813rem;
+    }
+    
+    .social-link {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+    
+    .footer-copyright {
+        padding: 1.25rem 0;
+        font-size: 0.688rem;
+    }
+}
+
+/* Mobile Landscape (640px and below) */
+@media (max-width: 640px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+        padding-bottom: 2rem;
+    }
+    
+    .footer-brand {
+        grid-column: span 1;
+    }
+    
+    .footer-brand img {
+        max-width: 110px;
+    }
+    
+    .footer-text {
+        max-width: 280px;
+    }
+    
+    .footer-heading {
+        display: inline-block;
+        text-align: center;
+    }
+    
+    .footer-heading:after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2rem;
+    }
+    
+    .footer-list {
+        text-align: center;
+    }
+    
+    .footer-links, .footer-social {
+        text-align: center;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .footer-link:hover {
+        transform: translateY(-2px);
+        transform: translateX(0);
+    }
+}
+
+/* Mobile Small (480px and below) */
+@media (max-width: 480px) {
+    .footer {
+        padding: 2rem 0 0 0;
+    }
+    
+    .footer-container {
+        padding: 0 1rem;
+    }
+    
+    .footer-grid {
+        gap: 1.75rem;
+        padding-bottom: 1.5rem;
+    }
+    
+    .footer-brand img {
+        max-width: 100px;
+    }
+    
+    .footer-text {
+        font-size: 0.75rem;
+    }
+    
+    .footer-heading {
+        font-size: 0.938rem;
+        margin-bottom: 0.875rem;
+    }
+    
+    .footer-list li {
+        margin-bottom: 0.6rem;
+    }
+    
+    .footer-link, .footer-list-item {
+        font-size: 0.75rem;
+    }
+    
+    .social-icons {
+        gap: 0.75rem;
+    }
+    
+    .social-link {
+        width: 30px;
+        height: 30px;
+        font-size: 0.875rem;
+    }
+    
+    .footer-copyright {
+        padding: 1rem 0;
+        font-size: 0.625rem;
+    }
+}
+
+/* Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+    .footer-container {
+        max-width: 1400px;
+        padding: 0 2rem;
+    }
+    
+    .footer-grid {
+        gap: 2.5rem;
+    }
+    
+    .footer-text {
+        font-size: 0.938rem;
+    }
+    
+    .footer-link, .footer-list-item {
+        font-size: 0.938rem;
+    }
+    
+    .footer-heading {
+        font-size: 1.25rem;
+    }
+}
+
+/* Dark mode support (optional, based on user preference) */
+@media (prefers-color-scheme: dark) {
+    .footer {
+        background: linear-gradient(135deg, #0a0f1a 0%, #141e2d 100%);
+    }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    .footer-link,
+    .social-link {
+        transition: none;
+    }
+    
+    .footer-link:hover {
+        transform: none;
+    }
+    
+    .social-link:hover {
+        transform: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .footer {
+        background: #f5f5f5;
+        color: #333;
+        padding: 2rem 0;
+        border-top: 1px solid #ccc;
+    }
+    
+    .footer-heading:after {
+        background: #999;
+    }
+    
+    .social-link {
+        background: none;
+        border: 1px solid #ccc;
+    }
+}
+/* WhatsApp Floating Button - Complete Responsive CSS */
+/* Works on all devices: mobile, tablet, desktop */
+
+/* Reset and Base Styles */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  /* Smooth animation on hover */
+  transition: all 0.3s ease-in-out;
+}
+
+/* WhatsApp Button Styling */
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  /* For better touch target on mobile */
+  cursor: pointer;
+}
+
+/* WhatsApp Icon Styling */
+.whatsapp-btn i {
+  font-size: 32px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effects for Desktop */
+.whatsapp-btn:hover {
+  background-color: #20b359;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-btn:hover i {
+  transform: scale(1.05);
+}
+
+/* Active/Tap Effect for Mobile */
+.whatsapp-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================ */
+/* RESPONSIVE BREAKPOINTS FOR ALL DEVICES */
+/* ============================================ */
+
+/* Large Desktop Screens (1200px and above) */
+@media screen and (min-width: 1200px) {
+  .whatsapp-float {
+    bottom: 30px;
+    right: 30px;
+  }
+  
+  .whatsapp-btn {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 36px;
+  }
+}
+
+/* Desktop and Laptop (992px - 1199px) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+  .whatsapp-float {
+    bottom: 25px;
+    right: 25px;
+  }
+  
+  .whatsapp-btn {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 32px;
+  }
+}
+
+/* Tablets (iPad, Surface, etc.) - Portrait & Landscape (768px - 991px) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .whatsapp-btn {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 30px;
+  }
+}
+
+/* Mobile Devices - Landscape (576px - 767px) */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 28px;
+  }
+}
+
+/* Mobile Devices - Portrait (up to 575px) */
+@media screen and (max-width: 575px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .whatsapp-btn i {
+    font-size: 26px;
+  }
+}
+
+/* Very Small Devices (iPhone SE, small Android - up to 375px) */
+@media screen and (max-width: 375px) {
+  .whatsapp-float {
+    bottom: 12px;
+    right: 12px;
+  }
+  
+  .whatsapp-btn {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 24px;
+  }
+}
+
+/* ============================================ */
+/* ACCESSIBILITY & SAFE AREA SUPPORT */
+/* ============================================ */
+
+/* For devices with notches (iPhone X and above) */
+@supports (padding: max(0px)) {
+  .whatsapp-float {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    right: max(15px, env(safe-area-inset-right));
+  }
+}
+
+/* For users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-btn,
+  .whatsapp-btn i {
+    transition: none;
+    transform: none;
+  }
+  
+  .whatsapp-btn:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .whatsapp-btn {
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px black, 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Optional: Ripple effect class (for advanced interaction) */
+.whatsapp-float.ripple-effect {
+  position: fixed;
+}
+
+/* Optional: Pulse animation for attention (add this class to whatsapp-float div if needed) */
+.whatsapp-float.pulse-animation .whatsapp-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Optional: Tooltip text on hover (for desktop) */
+.whatsapp-btn::before {
+  content: "Chat with us";
+  position: absolute;
+  right: 70px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.whatsapp-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  right: 80px;
+}
+
+/* Hide tooltip on mobile/tablet (since there's no hover) */
+@media (max-width: 768px) {
+  .whatsapp-btn::before {
+    display: none;
+  }
+}
+
+/* Ensure Font Awesome is loaded (add to your HTML head) */
+/* 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+*/
+    </style>
+</head>
+<body class="bg-slate-50">
+    <!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/918918126008" target="_blank" class="whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar-wrapper">
+        <div class="navbar-container">
+            <div class="navbar-inner">
+                <div class="logo-area">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="">
+                </div>
+                
+                <div class="desktop-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html" class="nav-link">About</a>
+                    <a href="index.html" class="nav-link">Colleges</a>
+                    <a href="index.html" class="nav-link">Contact</a>
+                    <a href="photo_gallery.html" class="nav-link">Photo Gallery</a>
+                    <button id="darkModeToggle" class="dark-mode-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div id="authButtons" class="auth-buttons">
+                        <button onclick="showLoginModal()" class="btn-outline">Login</button>
+                        <button onclick="showRegisterModal()" class="btn-primary">Register</button>
+                    </div>
+                    <div id="userMenu" class="user-menu hidden">
+                        <button class="user-menu-btn">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="user-avatar" alt="User">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown">
+                            <a href="#dashboard" class="dropdown-item">Dashboard</a>
+                            <button onclick="logout()" class="dropdown-item logout-btn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuBtn" class="mobile-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-nav hidden">
+            <div class="mobile-links">
+                <a href="#home" class="mobile-link">Home</a>
+                <a href="#about" class="mobile-link">About</a>
+                <a href="#colleges" class="mobile-link">Colleges</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+                <a href="photo_gallery.html" class="mobile-link">Photo Gallery</a>
+                <button onclick="showLoginModal()" class="mobile-login">Login</button>
+                <button onclick="showRegisterModal()" class="mobile-register">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Privacy Policy Content -->
+    <main class="pt-28 pb-16 px-4">
+        <div class="privacy-container">
+            <div class="privacy-header">
+                <h1 class="text-3xl md:text-4xl font-extrabold mb-2 tracking-tight">Privacy Policy</h1>
+                <p class="text-lg opacity-95 font-medium">Last Updated: May 28, 2026</p>
+                <p class="mt-2 flex items-center gap-2"><i class="fas fa-shield-alt"></i> Your trust, our commitment — complete transparency</p>
+            </div>
+            
+            <div class="privacy-content">
+                <div class="section">
+                    <p class="text-lg leading-relaxed"><strong class="text-indigo-700">The Admission Solution</strong> (“we”, “our”, or “us”) respects your privacy and is dedicated to protecting your personal data. This Privacy Policy explains how we collect, process, and safeguard information when you use our website and admission consultancy services in compliance with applicable privacy laws.</p>
+                </div>
+
+                <div class="section">
+                    <h2>1. Information We Collect <span class="badge">Transparent & Limited</span></h2>
+                    <h3>Personal Identifiable Information (PII)</h3>
+                    <ul>
+                        <li><i class="fas fa-user-circle"></i> Full name, date of birth, gender</li>
+                        <li><i class="fas fa-envelope-open-text"></i> Email address, phone number (mobile/landline)</li>
+                        <li><i class="fas fa-graduation-cap"></i> Academic records, mark sheets, entrance exam scores</li>
+                        <li><i class="fas fa-map-marked-alt"></i> Correspondence address, city, PIN code</li>
+                        <li><i class="fas fa-id-card"></i> Government ID proofs (optional, for counselling verification)</li>
+                    </ul>
+                    <h3>Automatically Collected Data</h3>
+                    <ul>
+                        <li><i class="fas fa-globe"></i> IP address, device identifiers, browser type</li>
+                        <li><i class="fas fa-chart-line"></i> Pages visited, referral URLs, session duration</li>
+                        <li><i class="fas fa-cookie-bite"></i> Cookies and usage analytics (to improve experience)</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>2. How We Use Your Information</h2>
+                    <ul>
+                        <li><i class="fas fa-check-circle text-emerald-600"></i> Facilitate admission applications and document processing</li>
+                        <li><i class="fas fa-check-circle text-emerald-600"></i> Provide personalized college recommendations and career roadmap</li>
+                        <li><i class="fas fa-check-circle text-emerald-600"></i> Send admission deadlines, scholarship alerts, and counselling updates</li>
+                        <li><i class="fas fa-check-circle text-emerald-600"></i> Improve website functionality and customer support resolution</li>
+                        <li><i class="fas fa-check-circle text-emerald-600"></i> Legal compliance and fraud prevention measures</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>3. Sharing & Disclosure — Your Data Stays Protected</h2>
+                    <p><strong>We never sell or rent your personal data.</strong> Limited sharing occurs only for:</p>
+                    <ul>
+                        <li><i class="fas fa-university"></i> <strong>Partner Institutes:</strong> To verify and submit admission applications on your behalf</li>
+                        <li><i class="fas fa-chart-simple"></i> <strong>Analytics & Communication:</strong> Secure email/SMS providers bound by confidentiality</li>
+                        <li><i class="fas fa-gavel"></i> <strong>Legal Obligations:</strong> If required by court order or statutory authority</li>
+                        <li><i class="fas fa-user-check"></i> <strong>With Explicit Consent:</strong> When you approve data sharing for specific programs</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>4. Data Security — Industry-Leading Safeguards</h2>
+                    <ul>
+                        <li><i class="fas fa-lock"></i> AES-256 encryption for sensitive data at rest</li>
+                        <li><i class="fas fa-cloud-upload-alt"></i> TLS 1.3 encryption during data transmission</li>
+                        <li><i class="fas fa-server"></i> Hosted on secure servers with 24/7 monitoring</li>
+                        <li><i class="fas fa-user-secret"></i> Role-based access control (RBAC) for employees</li>
+                    </ul>
+                    <div class="highlight-box mt-3">
+                        <i class="fas fa-info-circle text-amber-600 mr-2"></i> While we implement robust measures, no internet transmission is 100% invulnerable. We continuously update security protocols.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>5. Your Privacy Rights (Including GDPR & India DPDP Act)</h2>
+                    <ul>
+                        <li><i class="fas fa-eye"></i> <strong>Right to Access:</strong> Obtain a copy of your data</li>
+                        <li><i class="fas fa-pen"></i> <strong>Rectification:</strong> Correct any inaccurate details</li>
+                        <li><i class="fas fa-trash-alt"></i> <strong>Erasure (Right to be Forgotten):</strong> Request deletion</li>
+                        <li><i class="fas fa-ban"></i> <strong>Opt-out:</strong> Unsubscribe from marketing emails anytime</li>
+                        <li><i class="fas fa-file-export"></i> <strong>Data Portability:</strong> Receive structured machine-readable data</li>
+                    </ul>
+                    <p>To exercise any right, email us at <strong class="text-indigo-700">ashishmandal47200@gmail.com</strong> — response within 30 days.</p>
+                </div>
+
+                <div class="section">
+                    <h2>6. Cookie Use & Tracking Technologies</h2>
+                    <p>We use first-party and essential cookies to remember preferences, analyze site traffic, and improve performance. You may manage cookies via browser settings, but disabling essential cookies may impact certain functionalities.</p>
+                    <ul>
+                        <li><i class="fas fa-cookie"></i> <strong>Strictly Necessary:</strong> Session, CSRF tokens</li>
+                        <li><i class="fas fa-chart-pie"></i> <strong>Performance/Analytics:</strong> Google Analytics (anonymized IP)</li>
+                        <li><i class="fas fa-sliders-h"></i> <strong>Functional Cookies:</strong> Remember login region</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>7. Children’s Privacy & Minor Consent</h2>
+                    <p>Our services are designed for students above 16 years of age. We do not knowingly collect information from children under 13. If we become aware, we will delete such data promptly. Parents/guardians may contact us for removal.</p>
+                </div>
+
+                <div class="section">
+                    <h2>8. Third-Party Links & Integrations</h2>
+                    <p>Our website may include links to external college portals or resources. We are not liable for the privacy practices of those third parties. Always review their policies before sharing data.</p>
+                </div>
+
+                <div class="section">
+                    <h2>9. Policy Updates & Notification</h2>
+                    <p>We may revise this Privacy Policy periodically. The “Last Updated” date reflects changes. Material amendments will be communicated via email or prominent website notice. Continued use implies acceptance.</p>
+                </div>
+
+                <div class="section">
+                    <h2>10. Reach Out — Data Protection Queries</h2>
+                    <div class="contact-block">
+                        <p><strong><i class="fas fa-building mr-2"></i> The Admission Solution (Data Controller)</strong></p>
+                        <p><i class="fas fa-location-dot mr-2"></i> Barasat, Kolkata, West Bengal - 700124, India</p>
+                        <p><i class="fas fa-phone-alt mr-2"></i> +91 8918126008 (Support Hours: 10 AM – 6 PM IST)</p>
+                        <p><i class="fas fa-envelope mr-2"></i> <a href="mailto:ashishmandal47200@gmail.com" class="text-indigo-600 font-medium">ashishmandal47200@gmail.com</a></p>
+                        <p><i class="fab fa-whatsapp mr-2"></i> Grievance WhatsApp: +91 8918126008</p>
+                        <p class="mt-3 text-sm text-slate-500">📌 For data removal requests, specify “Privacy Request” in subject line.</p>
+                    </div>
+                </div>
+
+                <div class="section text-center pt-5 border-t border-gray-100 mt-4">
+                    <p class="text-slate-500 text-sm">By accessing this website and our services, you acknowledge and agree to this Privacy Policy.</p>
+                    <button onclick="window.location.href='index.html'" class="mt-5 px-7 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl hover:shadow-lg transition transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+                        <i class="fas fa-arrow-left"></i> Return to Homepage
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer (Fully Responsive Consistent) -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="Admission Solution Logo">
+                    <p class="footer-text">Empowering students across West Bengal with ethical admission guidance and career clarity.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Top Exams</h4>
+                   <ul class="footer-list">
+                        <li><a href="https://jeemain.nta.nic.in/" class="footer-link">JEE Mains 2026</a></li>
+                        <li><a href="https://cgat.gov.in/" class="footer-link">CAT 2026</a></li>
+                        <li><a href="https://neet.nta.nic.in/" class="footer-link">NEET 2026</a></li>
+                        <li><a href="https://gate2026.iitg.ac.in/" class="footer-link">GATE 2026</a></li>
+                        <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link">WBJEE 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">JEXPO 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">VOCLATE 2026</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-list">
+                        <li><a href="Help_Center.html" class="footer-link">Help Center</a></li>
+                        <li><a href="Privacy_Policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#" class="footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-list">
+                        <li class="footer-list-item">Admission Guidance</li>
+                        <li class="footer-list-item">College Selection</li>
+                        <li class="footer-list-item">Career Counseling</li>
+                        <li class="footer-list-item">Document Verification</li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4 class="footer-heading">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 The Admission Solution — All rights reserved. Your privacy is respected.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- small interactive JS for toast/demo & mobile menu & dark mode placeholder -->
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if(mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // demo toast functions for auth buttons
+        window.showLoginToast = function() {
+            alert("🔐 Login portal coming soon. This is a demo privacy page — full authentication integration in progress.");
+        };
+        window.showRegisterToast = function() {
+            alert("📝 Registration feature will be available shortly. Meanwhile explore our privacy policy.");
+        };
+
+        // Dark mode toggle simple demonstration (just visual style)
+        const darkToggle = document.getElementById('darkModeToggle');
+        if(darkToggle) {
+            darkToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode-bg');
+                if(document.body.classList.contains('dark-mode-bg')) {
+                    document.body.style.backgroundColor = "#0f172a";
+                    document.querySelectorAll('.privacy-container, .contact-block, .highlight-box').forEach(el => {
+                        el.style.backgroundColor = "#1e293b";
+                        el.style.color = "#e2e8f0";
+                    });
+                    darkToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                } else {
+                    document.body.style.backgroundColor = "";
+                    document.querySelectorAll('.privacy-container, .contact-block, .highlight-box').forEach(el => {
+                        el.style.backgroundColor = "";
+                        el.style.color = "";
+                    });
+                    darkToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                }
+            });
+        }
+
+        // optional smooth scroll for footer/home links
+        document.querySelectorAll('.footer-link, .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if(link.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // small fix: adjust container header consistent colors
+        const styleAdd = document.createElement('style');
+        styleAdd.textContent = `
+            .dark-mode-bg .privacy-header {
+                background: linear-gradient(125deg, #2e1065, #4c1d95);
+            }
+            .dark-mode-bg .section h2 {
+                color: #cbd5e1;
+                border-bottom-color: #334155;
+            }
+            .dark-mode-bg .section p, .dark-mode-bg .section li, .dark-mode-bg .contact-block p {
+                color: #cbd5e6;
+            }
+            .dark-mode-bg .contact-block {
+                background: #0f172a;
+                border-left-color: #818cf8;
+            }
+            .dark-mode-bg .highlight-box {
+                background: #2d2a1a;
+                color: #fde047;
+            }
+            .dark-mode-bg .badge {
+                background: #312e81;
+                color: #c7d2fe;
+            }
+        `;
+        document.head.appendChild(styleAdd);
+    </script>
+    <!-- Footer base css (embedded from original) is fully responsive already -->
+    <script src="preloader.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

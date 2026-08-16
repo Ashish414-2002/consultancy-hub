@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BengalEDU Contect</title>
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.documentElement.classList.add('theme-dark');})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="preloader.css">
+    <style>
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================
+   NAVBAR STYLES - FULLY RESPONSIVE
+   Includes: Desktop, Tablet, Mobile, Dark Mode, User Menu
+   ============================================ */
+
+/* Base Reset & Variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Light Mode Colors */
+    --navbar-bg: #ffffff;
+    --navbar-text: #1a1a2e;
+    --navbar-text-light: #4a4a6a;
+    --navbar-border: #e0e0e0;
+    --primary-color: #0056b3;
+    --primary-hover: #003d82;
+    --secondary-color: #6c757d;
+    --secondary-hover: #5a6268;
+    --dropdown-bg: #ffffff;
+    --dropdown-shadow: rgba(0, 0, 0, 0.1);
+    --avatar-border: #dee2e6;
+    --mobile-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Colors */
+    --navbar-bg: #1a1a2e;
+    --navbar-text: #ffffff;
+    --navbar-text-light: #b8b8d0;
+    --navbar-border: #2d2d44;
+    --primary-color: #0d6efd;
+    --primary-hover: #0b5ed7;
+    --secondary-color: #6c757d;
+    --secondary-hover: #5c636a;
+    --dropdown-bg: #2d2d44;
+    --dropdown-shadow: rgba(0, 0, 0, 0.3);
+    --avatar-border: #3d3d5c;
+    --mobile-bg: #1a1a2e;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Wrapper */
+.navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--navbar-bg);
+    box-shadow: 0 2px 10px var(--dropdown-shadow);
+    transition: all 0.3s ease;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.navbar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70px;
+}
+
+/* Logo Area */
+.logo-area {
+    flex-shrink: 0;
+}
+
+.logo-area img {
+    height: auto;
+    width: 130px;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logo-area img:hover {
+    transform: scale(1.02);
+}
+
+/* Desktop Menu */
+.desktop-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-link {
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: color 0.2s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Dark Mode Button */
+.dark-mode-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--navbar-text);
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dark-mode-btn:hover {
+    background-color: var(--navbar-border);
+    transform: rotate(15deg);
+}
+
+/* Auth Buttons */
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+/* User Menu */
+.user-menu {
+    position: relative;
+}
+
+.user-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 30px;
+    transition: background-color 0.2s ease;
+}
+
+.user-menu-btn:hover {
+    background-color: var(--navbar-border);
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--avatar-border);
+}
+
+.user-menu-btn i {
+    color: var(--navbar-text);
+    font-size: 12px;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 8px;
+    background-color: var(--dropdown-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px var(--dropdown-shadow);
+    min-width: 180px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+.user-menu:hover .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    display: block;
+    padding: 12px 20px;
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+    text-align: left;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    background-color: var(--navbar-border);
+}
+
+.logout-btn {
+    color: #dc3545;
+}
+
+.logout-btn:hover {
+    background-color: #dc354510;
+}
+
+/* Hidden utility */
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+}
+
+.mobile-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: var(--navbar-text);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.mobile-toggle:hover {
+    background-color: var(--navbar-border);
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: var(--mobile-bg);
+    box-shadow: 0 4px 12px var(--dropdown-shadow);
+    padding: 16px 24px;
+    z-index: 999;
+    transition: transform 0.3s ease;
+}
+
+.mobile-nav.hidden {
+    transform: translateX(-100%);
+}
+
+.mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mobile-link {
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--navbar-border);
+    transition: color 0.2s ease;
+}
+
+.mobile-link:hover {
+    color: var(--primary-color);
+    padding-left: 8px;
+}
+
+.mobile-login,
+.mobile-register {
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 4px;
+}
+
+.mobile-login {
+    background: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.mobile-register {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+    .navbar-container {
+        padding: 0 20px;
+    }
+    
+    .desktop-menu {
+        gap: 16px;
+    }
+    
+    .nav-link {
+        font-size: 14px;
+    }
+    
+    .btn-outline,
+    .btn-primary {
+        padding: 6px 16px;
+        font-size: 13px;
+    }
+}
+
+/* Mobile (up to 767px) */
+@media (max-width: 767px) {
+    .desktop-menu {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .navbar-container {
+        padding: 0 16px;
+    }
+    
+    .navbar-inner {
+        min-height: 60px;
+    }
+    
+    .logo-area img {
+        width: 100px;
+    }
+    
+    /* Improve mobile dropdown visibility */
+    .mobile-nav {
+        top: 60px;
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+    
+    .mobile-link {
+        font-size: 15px;
+        padding: 12px 0;
+    }
+    
+    .mobile-login,
+    .mobile-register {
+        text-align: center;
+        margin-top: 8px;
+    }
+}
+
+/* Small Mobile (up to 480px) */
+@media (max-width: 480px) {
+    .navbar-container {
+        padding: 0 12px;
+    }
+    
+    .logo-area img {
+        width: 90px;
+    }
+    
+    .mobile-toggle {
+        font-size: 20px;
+    }
+    
+    .mobile-nav {
+        padding: 12px 20px;
+    }
+    
+    .mobile-link {
+        font-size: 14px;
+        padding: 10px 0;
+    }
+}
+
+/* ============================================
+   ANIMATIONS & UTILITIES
+   ============================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mobile-nav:not(.hidden) {
+    animation: fadeIn 0.2s ease;
+}
+
+/* Scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   DARK MODE SPECIFIC OVERRIDES
+   ============================================ */
+
+[data-theme="dark"] .user-dropdown {
+    border: 1px solid var(--navbar-border);
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: #3d3d5c;
+}
+
+[data-theme="dark"] .mobile-nav {
+    border-top: 1px solid var(--navbar-border);
+}
+
+/* Ensure Font Awesome icons are properly styled */
+.fas,
+.far {
+    font-size: inherit;
+}
+
+/* Optional: Smooth transition for theme switching */
+.navbar-wrapper,
+.desktop-menu,
+.mobile-nav,
+.user-dropdown {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding-top: 4rem;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 1rem;
+}
+
+.hero-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.hero-content {
+    color: white;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 3.5rem;
+    }
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.btn-white {
+    padding: 0.75rem 2rem;
+    background-color: white;
+    color: #9333ea;
+    border: none;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-white:hover {
+    background-color: #f3f4f6;
+    transform: scale(1.05);
+}
+
+.btn-outline-light {
+    padding: 0.75rem 2rem;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: #9333ea;
+}
+
+.search-wrapper {
+    background-color: white;
+    border-radius: 9999px;
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.search-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 9999px;
+    outline: none;
+    font-size: 1rem;
+}
+
+.search-btn {
+    background-color: #9333ea;
+    color: white;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+    background-color: #7e22ce;
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+}
+
+/* Stats Section */
+.stats-section {
+    padding: 5rem 1rem;
+    background-color: #F3E4C9;
+}
+
+.stats-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #9333ea;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #4a5568;
+}
+
+/* Colleges Section */
+.colleges-section {
+    padding: 5rem 1rem;
+    background-color: #f9fafb;
+}
+
+.colleges-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    font-size: 1.25rem;
+    color: #6b7280;
+}
+
+.colleges-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .colleges-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .colleges-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.view-all-wrapper {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.btn-view-all {
+    padding: 0.75rem 2rem;
+    background-color: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-view-all:hover {
+    background-color: #7e22ce;
+}
+
+/* Why Choose Us */
+.why-choose-section {
+    padding: 5rem 1rem;
+    background-color: #E8DBB3;
+}
+
+.why-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.feature-card {
+    text-align: center;
+    padding: 2rem;
+    border-radius: 1rem;
+    transition: box-shadow 0.3s;
+    background-color: #7DAACB   ;
+}
+
+.feature-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    width: 5rem;
+    height: 5rem;
+    background-color: #f3e8ff;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.feature-icon i {
+    font-size: 2rem;
+    color: #9333ea;
+}
+
+.feature-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.feature-text {
+    color: #6b7280;
+}
+
+/* Testimonials */
+.testimonials-section {
+    padding: 5rem 1rem;
+    background-color: #EEEEEE;
+}
+
+.testimonials-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.testimonials-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .testimonials-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.testimonial-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.student-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.student-avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+}
+
+.student-name {
+    font-weight: 600;
+}
+
+.student-college {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.star-rating {
+    color: #fbbf24;
+    margin-bottom: 1rem;
+}
+
+.testimonial-text {
+    color: #4a5568;
+}
+
+/* FAQ Section */
+.faq-section {
+    padding: 5rem 1rem;
+    background-color: white;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.faq-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.faq-question:hover {
+    background-color: #f9fafb;
+}
+
+.faq-answer {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    color: #6b7280;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 5rem 1rem;
+    background-color: #9333ea;
+    color: white;
+}
+
+.contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header-light {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title-light {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle-light {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+.contact-grid {
+    display: grid;
+    gap: 3rem;
+}
+
+@media (min-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.form-input, .form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    color: #333;
+}
+
+.form-textarea {
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: white;
+    color: #9333ea;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #f3f4f6;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer */
+.footer {
+    background-color: #111827;
+    color: white;
+    padding: 3rem 1rem 2rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .footer-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+.footer-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.footer-text {
+    color: #9ca3af;
+}
+
+.footer-heading {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-link {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.footer-link:hover {
+    color: white;
+}
+
+.footer-list-item {
+    color: #9ca3af;
+    margin-bottom: 0.5rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    color: #9ca3af;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: white;
+}
+
+.footer-copyright {
+    border-top: 1px solid #374151;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* WhatsApp Float Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+}
+
+.whatsapp-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #25d366;
+    border-radius: 9999px;
+    color: white;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+
+.whatsapp-btn i {
+    font-size: 1.75rem;
+}
+
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1100;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 1rem;
+    padding: 2rem;
+    max-width: 28rem;
+    width: 90%;
+    margin: 1rem;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+.modal-submit {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-submit:hover {
+    background-color: #7e22ce;
+}
+
+.modal-footer-text {
+    text-align: center;
+    margin-top: 1rem;
+    color: #6b7280;
+}
+
+.modal-link {
+    background: none;
+    border: none;
+    color: #9333ea;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modal-link:hover {
+    text-decoration: underline;
+}
+        
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* WhatsApp Floating Button - Complete Responsive CSS */
+/* Works on all devices: mobile, tablet, desktop */
+
+/* Reset and Base Styles */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  /* Smooth animation on hover */
+  transition: all 0.3s ease-in-out;
+}
+
+/* WhatsApp Button Styling */
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  /* For better touch target on mobile */
+  cursor: pointer;
+}
+
+/* WhatsApp Icon Styling */
+.whatsapp-btn i {
+  font-size: 32px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effects for Desktop */
+.whatsapp-btn:hover {
+  background-color: #20b359;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-btn:hover i {
+  transform: scale(1.05);
+}
+
+/* Active/Tap Effect for Mobile */
+.whatsapp-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================ */
+/* RESPONSIVE BREAKPOINTS FOR ALL DEVICES */
+/* ============================================ */
+
+/* Large Desktop Screens (1200px and above) */
+@media screen and (min-width: 1200px) {
+  .whatsapp-float {
+    bottom: 30px;
+    right: 30px;
+  }
+  
+  .whatsapp-btn {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 36px;
+  }
+}
+
+/* Desktop and Laptop (992px - 1199px) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+  .whatsapp-float {
+    bottom: 25px;
+    right: 25px;
+  }
+  
+  .whatsapp-btn {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 32px;
+  }
+}
+
+/* Tablets (iPad, Surface, etc.) - Portrait & Landscape (768px - 991px) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .whatsapp-btn {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 30px;
+  }
+}
+
+/* Mobile Devices - Landscape (576px - 767px) */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 28px;
+  }
+}
+
+/* Mobile Devices - Portrait (up to 575px) */
+@media screen and (max-width: 575px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .whatsapp-btn i {
+    font-size: 26px;
+  }
+}
+
+/* Very Small Devices (iPhone SE, small Android - up to 375px) */
+@media screen and (max-width: 375px) {
+  .whatsapp-float {
+    bottom: 12px;
+    right: 12px;
+  }
+  
+  .whatsapp-btn {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 24px;
+  }
+}
+
+/* ============================================ */
+/* ACCESSIBILITY & SAFE AREA SUPPORT */
+/* ============================================ */
+
+/* For devices with notches (iPhone X and above) */
+@supports (padding: max(0px)) {
+  .whatsapp-float {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    right: max(15px, env(safe-area-inset-right));
+  }
+}
+
+/* For users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-btn,
+  .whatsapp-btn i {
+    transition: none;
+    transform: none;
+  }
+  
+  .whatsapp-btn:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .whatsapp-btn {
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px black, 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Optional: Ripple effect class (for advanced interaction) */
+.whatsapp-float.ripple-effect {
+  position: fixed;
+}
+
+/* Optional: Pulse animation for attention (add this class to whatsapp-float div if needed) */
+.whatsapp-float.pulse-animation .whatsapp-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Optional: Tooltip text on hover (for desktop) */
+.whatsapp-btn::before {
+  content: "Chat with us";
+  position: absolute;
+  right: 70px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.whatsapp-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  right: 80px;
+}
+
+/* Hide tooltip on mobile/tablet (since there's no hover) */
+@media (max-width: 768px) {
+  .whatsapp-btn::before {
+    display: none;
+  }
+}
+
+/* Ensure Font Awesome is loaded (add to your HTML head) */
+/* 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+*/
+        .star-rating {
+            color: #fbbf24;
+        }
+        
+        .dark-mode {
+            background-color: #1a202c;
+            color: white;
+        }
+        
+        .dark-mode .glass {
+            background: rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/918918126008" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp text-3xl"></i>
+        </a>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Login</h3>
+                <button onclick="closeModal('loginModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email" class="w-full px-4 py-3 border rounded-lg mb-4" required>
+                <input type="password" id="loginPassword" placeholder="Password" class="w-full px-4 py-3 border rounded-lg mb-6" required>
+                <button type="submit" class="w-full py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700">Login</button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">Don't have an account? <button onclick="closeModal('loginModal'); showRegisterModal()" class="text-purple-600 font-semibold">Register</button></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Register</h3>
+                <button onclick="closeModal('registerModal')" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="registerForm">
+                <input type="text" id="registerName" placeholder="Full Name" class="w-full px-4 py-3 border rounded-lg mb-4" required>
+                <input type="email" id="registerEmail" placeholder="Email" class="w-full px-4 py-3 border rounded-lg mb-4" required>
+                <input type="tel" id="registerPhone" placeholder="Phone Number" class="w-full px-4 py-3 border rounded-lg mb-4" required>
+                <input type="password" id="registerPassword" placeholder="Password" class="w-full px-4 py-3 border rounded-lg mb-6" required>
+                <button type="submit" class="w-full py-3 bg-purple-600 text-white rounded-lg font-semibold hover:bg-purple-700">Register</button>
+            </form>
+            <p class="text-center mt-4 text-gray-600">Already have an account? <button onclick="closeModal('registerModal'); showLoginModal()" class="text-purple-600 font-semibold">Login</button></p>
+        </div>
+    </div><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BengalEDU Contect</title>
+    <!-- Font Awesome Icons (kept for icon functionality) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-page="home" class="bg-gray-50">
+    <!-- Navbar -->
+    <nav id="navbar" class="navbar-wrapper">
+        <div class="navbar-container">
+            <div class="navbar-inner">
+                <div class="logo-area">
+                    <img src="https://agl.ac/wp-content/uploads/2025/10/Admission-Group-AG-Logo.png" width="120" alt="">
+                </div>
+                
+                <div class="desktop-menu">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#colleges" class="nav-link">Colleges</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="photo_gallery.html" class="nav-link">Photo Gallery</a>
+                    <button id="darkModeToggle" class="dark-mode-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div id="authButtons" class="auth-buttons">
+                        <button onclick="showLoginModal()" class="btn-outline">Login</button>
+                        <button onclick="showRegisterModal()" class="btn-primary">Register</button>
+                    </div>
+                    <div id="userMenu" class="user-menu hidden">
+                        <button class="user-menu-btn">
+                            <img src="img/Img ashishh.jpg" class="user-avatar" alt="User">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown">
+                            <a href="dashboard.html" class="dropdown-item">Dashboard</a>
+                            <a href="admin.html" class="dropdown-item">Admin Panel</a>
+                            <button onclick="logout()" class="dropdown-item logout-btn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuBtn" class="mobile-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-nav hidden">
+            <div class="mobile-links">
+                <a href="#home" class="mobile-link">Home</a>
+                <a href="#about" class="mobile-link">About</a>
+                <a href="#colleges" class="mobile-link">Colleges</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+                <a href="photo_gallery.html" class="mobile-link">Photo Gallery</a>
+                <button onclick="showLoginModal()" class="mobile-login">Login</button>
+                <button onclick="showRegisterModal()" class="mobile-register">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1 class="hero-title">Find Your Perfect College in West Bengal</h1>
+                    <p class="hero-description">Expert guidance for admissions to top engineering, management, and technical colleges across West Bengal.</p>
+                    <div class="hero-buttons">
+                        <button onclick="scrollToColleges()" class="btn-white">Explore Colleges</button>
+                        <button onclick="showRegisterModal()" class="btn-outline-light">Get Started</button>
+                    </div>
+                    
+                    <!-- Search Bar -->
+                    <div class="search-wrapper">
+                        <input type="text" id="searchInput" placeholder="Search colleges..." class="search-input">
+                        <button onclick="searchColleges()" class="search-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://www.stthomas.edu/_media-library/_images/student-life/1920x1080/stthomas-sa-diverse-group-of-students-walking-toward-arches.jpg" alt="Students">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Colleges Listed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Students Placed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Courses Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Colleges -->
+    <section id="colleges" class="colleges-section">
+        <div class="colleges-container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Colleges</h2>
+                <p class="section-subtitle">Discover the top colleges in West Bengal</p>
+            </div>
+            <div id="collegeList" class="colleges-grid">
+                <!-- Colleges will be loaded here -->
+            </div>
+            <div class="view-all-wrapper">
+                <button onclick="loadMoreColleges()" class="btn-view-all">View All Colleges</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="about" class="why-choose-section">
+        <div class="why-container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose Us?</h2>
+                <p class="section-subtitle">We provide the best guidance for your college admission</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="feature-title">Expert Guidance</h3>
+                    <p class="feature-text">Get personalized guidance from our experienced counselors</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="feature-title">100% Assistance</h3>
+                    <p class="feature-text">Complete support from application to admission</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Student Support</h3>
+                    <p class="feature-text">24/7 support for all your queries</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Strong Corporate Relations</h3>
+                    <p class="feature-text">We maintain strong relationships with leading companies, industry partners, and recruiters to help students access internships, training programs, industry exposure, and placement opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Strong Corporate Relations</h3>
+                    <p class="feature-text">We maintain strong relationships with leading companies, industry partners, and recruiters to help students access internships, training programs, industry exposure, and placement opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="feature-title">Strong Corporate Relations</h3>
+                    <p class="feature-text">We maintain strong relationships with leading companies, industry partners, and recruiters to help students access internships, training programs, industry exposure, and placement opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <h2 class="section-title">Student Testimonials</h2>
+                <p class="section-subtitle">Hear from our successful students</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <img src="img/Ankita.jpeg" class="student-avatar" alt="Student">
+                        <div>
+                            <div class="student-name">Ankita Nandi</div>
+                            <div class="student-college">Techno University</div>
+                        </div>
+                    </div>
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Excellent guidance! Got admission to my dream college."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <img src="img/Img ashishh.jpg" class="student-avatar" alt="Student">
+                        <div>
+                            <div class="student-name">Ashish Mandal</div>
+                            <div class="student-college">Brainware University</div>
+                        </div>
+                    </div>
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The best consultancy service in West Bengal!"</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="student-info">
+                        <img src="img/Abhishek.png" class="student-avatar" alt="Student">
+                        <div>
+                            <div class="student-name">Abhishek Roy</div>
+                            <div class="student-college">Brainware University</div>
+                        </div>
+                    </div>
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Very helpful and supportive team!"</p>
+                </div>
+                 <div class="testimonial-card">
+                    <div class="student-info">
+                        <img src="img/karabi.png" class="student-avatar" alt="Student">
+                        <div>
+                            <div class="student-name">Karabi Saha</div>
+                            <div class="student-college">Adamas University</div>
+                        </div>
+                    </div>
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Very helpful and supportive team!"</p>
+                </div>
+                 <div class="testimonial-card">
+                    <div class="student-info">
+                        <img src="img/Alip.png" class="student-avatar" alt="Student">
+                        <div>
+                            <div class="student-name">Alip Saha</div>
+                            <div class="student-college">IQ City Medical College</div>
+                        </div>
+                    </div>
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Very helpful and supportive team!"</p>
+                </div>
+                 <div class="testimonial-card">
+                    <div class="student-info">
+                        <img src="img/puskar.png" class="student-avatar" alt="Student">
+                        <div>
+                            <div class="student-name">Puskar Biswas</div>
+                            <div class="student-college">Secom Skill University</div>
+                        </div>
+                    </div>
+                    <div class="star-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Very helpful and supportive team!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Find answers to common questions</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button onclick="toggleFaq(this)" class="faq-question">
+                        <span class="faq-question-text">How to apply for colleges?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer hidden">
+                        You can apply through our portal by registering and filling the application form.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button onclick="toggleFaq(this)" class="faq-question">
+                        <span class="faq-question-text">What documents are required?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer hidden">
+                        10th & 12th marksheets, passport photo, ID proof, and other relevant documents.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button onclick="toggleFaq(this)" class="faq-question">
+                        <span class="faq-question-text">Is there any application fee?</span>
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <div class="faq-answer hidden">
+                        Our consultation is free, but colleges may have their own application fees.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="section-header-light">
+                <h2 class="section-title-light">Get In Touch</h2>
+                <p class="section-subtitle-light">Have questions? We're here to help!</p>
+            </div>
+            <div class="contact-grid">
+                <div>
+                    <form id="contactForm" class="contact-form">
+                        <input type="text" placeholder="Your Name" class="form-input" required>
+                        <input type="email" placeholder="Your Email" class="form-input" required>
+                        <input type="tel" placeholder="Phone Number" class="form-input" required>
+                        <textarea placeholder="Your Message" rows="4" class="form-textarea" required></textarea>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>Barasat, Kolkata, West Bengal</div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>+91 8918126008</div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>ashishmandal47200@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="">
+                    <p class="footer-text">Your trusted partner for college admissions in West Bengal.</p>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Top Exams</h4>
+                   <ul class="footer-list">
+                        <li><a href="https://jeemain.nta.nic.in/" class="footer-link">JEE Mains 2026</a></li>
+                        <li><a href="https://cgat.gov.in/" class="footer-link">CAT 2026</a></li>
+                        <li><a href="https://neet.nta.nic.in/" class="footer-link">NEET 2026</a></li>
+                        <li><a href="https://gate2026.iitg.ac.in/" class="footer-link">GATE 2026</a></li>
+                        <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link">WBJEE 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">JEXPO 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">VOCLATE 2026</a></li>
+                    </ul>
+                </div>
+                <di class="footer-links">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-list">
+                        <li><a href="Help_Center.html" class="footer-link">Help Center</a></li>
+                        <li><a href="Privacy_Policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="Terms _of _Service.html" class="footer-link">Terms of Service</a></li>
+                        <li><a href="FAQs.html" class="footer-link">FAQs</a></li>
+                    </ul>
+                </di
+                <div class="footer-links">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-list">
+                        <li class="footer-list-item">Admission Guidance</li>
+                        <li class="footer-list-item">College Selection</li>
+                        <li class="footer-list-item">Career Counseling</li>
+                        <li class="footer-list-item">Document Verification</li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4 class="footer-heading">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="www.linkedin.com/in/ashish-mandal-" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 The Admission Solution. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/918918126008" target="_blank" class="whatsapp-btn">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Login</h3>
+                <button onclick="closeModal('loginModal')" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="loginForm" class="modal-form">
+                <input type="email" id="loginEmail" placeholder="Email" class="modal-input" required>
+                <input type="password" id="loginPassword" placeholder="Password" class="modal-input" required>
+                <button type="submit" class="modal-submit">Login</button>
+            </form>
+            <p class="modal-footer-text">Don't have an account? <button onclick="closeModal('loginModal'); showRegisterModal()" class="modal-link">Register</button></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Register</h3>
+                <button onclick="closeModal('registerModal')" class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="registerForm" class="modal-form">
+                <input type="text" id="registerName" placeholder="Full Name" class="modal-input" required>
+                <input type="email" id="registerEmail" placeholder="Email" class="modal-input" required>
+                <input type="tel" id="registerPhone" placeholder="Phone Number" class="modal-input" required>
+                <input type="password" id="registerPassword" placeholder="Password" class="modal-input" required>
+                <button type="submit" class="modal-submit">Register</button>
+            </form>
+            <p class="modal-footer-text">Already have an account? <button onclick="closeModal('registerModal'); showLoginModal()" class="modal-link">Login</button></p>
+        </div>
+    </div>
+
+    <script src="preloader.js"></script>
+    <script src="theme.js"></script>
+    <script src="app.js"></script>
+    <script src="/backend/seed/seedColleges.js"></script
+</body>
+</html>

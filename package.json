@@ -1,0 +1,9 @@
+{
+  "name": "wb-college-consultancy",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "seed": "node backend/seed/seedColleges.js"
+  }
+}

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>The Admission Solution</title>
+    <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);if(t==='dark')document.body.classList.add('dark-mode');})();</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="preloader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.2s ease;
+        }
+        /* Light mode (default) */
+        body.light-mode {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        /* Dark mode */
+        body.dark-mode {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+        main {
+            flex: 1;
+        }
+        .terms-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12);
+            overflow: hidden;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+        body.dark-mode .terms-container {
+            background: #1e293b;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+        }
+        .terms-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem 2.5rem;
+            color: white;
+            transition: background 0.3s;
+        }
+        body.dark-mode .terms-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .terms-content {
+            padding: 2.5rem 2.8rem;
+        }
+        .section {
+            margin-bottom: 2.2rem;
+        }
+        .section h2 {
+            color: #0c4a6e;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid #242424;
+            letter-spacing: -0.3px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        body.dark-mode .section h2 {
+            color: #7ab7d4;
+            border-bottom-color: #2d4a6e;
+        }
+        .section h3 {
+            color: #0f172a;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.6rem 0;
+            transition: color 0.2s;
+        }
+        body.dark-mode .section h3 {
+            color: #cbd5e6;
+        }
+        .section p, .section li {
+            color: #334155;
+            line-height: 1.65;
+            font-size: 0.98rem;
+            transition: color 0.2s;
+        }
+        body.dark-mode .section p,
+        body.dark-mode .section li {
+            color: #444546;
+        }
+        .section ul {
+            margin-left: 1.2rem;
+            margin-bottom: 1rem;
+            list-style-type: none;
+        }
+        .section li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+        }
+        .section li i {
+            width: 1.3rem;
+            margin-top: 0.2rem;
+            color: #2c7da0;
+            transition: color 0.2s;
+        }
+        body.dark-mode .section li i {
+            color: #5f9db2;
+        }
+        .notice-block {
+            background: #f0f9ff;
+            padding: 1.4rem;
+            border-radius: 20px;
+            border-left: 5px solid #0e7c9e;
+            margin: 1.2rem 0;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        body.dark-mode .notice-block {
+            background: #0f2a35;
+            border-left-color: #2c7da0;
+        }
+        .notice-block.bg-amber-50 {
+            background: #fffbeb;
+            border-left-color: #f59e0b;
+        }
+        body.dark-mode .notice-block.bg-amber-50 {
+            background: #2d2a1a;
+            border-left-color: #eab308;
+        }
+        .badge-term {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            margin-left: 0.65rem;
+            vertical-align: middle;
+            transition: background 0.2s, color 0.2s;
+        }
+        body.dark-mode .badge-term {
+            background: #1e3a5f;
+            color: #90cdf4;
+        }
+        @media (max-width: 768px) {
+            .terms-content {
+                padding: 1.8rem;
+            }
+            .terms-header {
+                padding: 2rem 1.5rem;
+            }
+            .section h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* navbar styling (consistent with brand + dark mode) */
+        .navbar-wrapper {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0.7rem 0;
+            transition: background 0.3s;
+        }
+        body.dark-mode .navbar-wrapper {
+            background: rgba(15, 23, 42, 0.96);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .navbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .desktop-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #1e293b;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+        body.dark-mode .nav-link {
+            color: #e2e8f0;
+        }
+        .nav-link:hover { color: #2c7da0; }
+        body.dark-mode .nav-link:hover { color: #60a5fa; }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        body.dark-mode .btn-outline {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+        .btn-primary {
+            background: #1e4a6e;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        body.dark-mode .btn-primary {
+            background: #256f8c;
+        }
+        .mobile-menu-btn { display: none; }
+        .mobile-nav {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            transition: background 0.2s;
+        }
+        body.dark-mode .mobile-nav {
+            background: #1e293b;
+            border-top-color: #334155;
+        }
+        .mobile-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        @media (max-width: 860px) {
+            .desktop-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+        .hidden { display: none; }
+
+        /* Dark mode toggle button special */
+        .dark-mode-toggle-btn {
+            background: #f1f5f9;
+            border: none;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1e293b;
+        }
+        body.dark-mode .dark-mode-toggle-btn {
+            background: #334155;
+            color: #facc15;
+        }
+
+        /* footer styles fully responsive + dark mode */
+        .footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 3.5rem 0 0 0;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            transition: background 0.3s;
+        }
+        body.dark-mode .footer {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+        }
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+            gap: 2rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer-brand img { margin-bottom: 0.8rem; max-width: 130px; }
+        .footer-text { font-size: 0.85rem; color: #94a3b8; line-height: 1.5; }
+        .footer-heading { font-size: 1.1rem; font-weight: 600; margin-bottom: 1.2rem; color: white; position: relative; display: inline-block; }
+        .footer-heading:after { content: ''; position: absolute; bottom: -8px; left: 0; width: 2rem; height: 2px; background: #2c7da0; border-radius: 2px; }
+        .footer-list { list-style: none; padding: 0; margin: 0; }
+        .footer-list li { margin-bottom: 0.6rem; }
+        .footer-link { color: #94a3b8; text-decoration: none; font-size: 0.85rem; transition: all 0.2s; }
+        .footer-link:hover { color: #3b82f6; transform: translateX(3px); display: inline-block; }
+        .footer-list-item { color: #94a3b8; font-size: 0.85rem; margin-bottom: 0.6rem; cursor: default; }
+        .social-icons { display: flex; gap: 1rem; margin-top: 0.8rem; flex-wrap: wrap; }
+        .social-link { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: rgba(255,255,255,0.08); border-radius: 50%; color: #cbd5e1; transition: all 0.3s; }
+        .social-link:hover { background: #2c7da0; color: white; transform: translateY(-3px); }
+        .footer-copyright { text-align: center; padding: 1.2rem 0; font-size: 0.75rem; color: #64748b; }
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: repeat(2,1fr); gap: 1.8rem; text-align: center; }
+            .footer-brand { grid-column: span 2; text-align: center; }
+            .footer-heading:after { left: 50%; transform: translateX(-50%); }
+            .footer-list { text-align: center; }
+            .social-icons { justify-content: center; }
+        }
+        @media (max-width: 640px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-brand { grid-column: span 1; }
+        }
+        /* WhatsApp Floating Button - Complete Responsive CSS */
+/* Works on all devices: mobile, tablet, desktop */
+
+/* Reset and Base Styles */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  /* Smooth animation on hover */
+  transition: all 0.3s ease-in-out;
+}
+
+/* WhatsApp Button Styling */
+.whatsapp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #25D366;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
+  /* For better touch target on mobile */
+  cursor: pointer;
+}
+
+/* WhatsApp Icon Styling */
+.whatsapp-btn i {
+  font-size: 32px;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+/* Hover Effects for Desktop */
+.whatsapp-btn:hover {
+  background-color: #20b359;
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-btn:hover i {
+  transform: scale(1.05);
+}
+
+/* Active/Tap Effect for Mobile */
+.whatsapp-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================ */
+/* RESPONSIVE BREAKPOINTS FOR ALL DEVICES */
+/* ============================================ */
+
+/* Large Desktop Screens (1200px and above) */
+@media screen and (min-width: 1200px) {
+  .whatsapp-float {
+    bottom: 30px;
+    right: 30px;
+  }
+  
+  .whatsapp-btn {
+    width: 65px;
+    height: 65px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 36px;
+  }
+}
+
+/* Desktop and Laptop (992px - 1199px) */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+  .whatsapp-float {
+    bottom: 25px;
+    right: 25px;
+  }
+  
+  .whatsapp-btn {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 32px;
+  }
+}
+
+/* Tablets (iPad, Surface, etc.) - Portrait & Landscape (768px - 991px) */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .whatsapp-float {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .whatsapp-btn {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 30px;
+  }
+}
+
+/* Mobile Devices - Landscape (576px - 767px) */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 52px;
+    height: 52px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 28px;
+  }
+}
+
+/* Mobile Devices - Portrait (up to 575px) */
+@media screen and (max-width: 575px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .whatsapp-btn {
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+  }
+  
+  .whatsapp-btn i {
+    font-size: 26px;
+  }
+}
+
+/* Very Small Devices (iPhone SE, small Android - up to 375px) */
+@media screen and (max-width: 375px) {
+  .whatsapp-float {
+    bottom: 12px;
+    right: 12px;
+  }
+  
+  .whatsapp-btn {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .whatsapp-btn i {
+    font-size: 24px;
+  }
+}
+
+/* ============================================ */
+/* ACCESSIBILITY & SAFE AREA SUPPORT */
+/* ============================================ */
+
+/* For devices with notches (iPhone X and above) */
+@supports (padding: max(0px)) {
+  .whatsapp-float {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    right: max(15px, env(safe-area-inset-right));
+  }
+}
+
+/* For users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-btn,
+  .whatsapp-btn i {
+    transition: none;
+    transform: none;
+  }
+  
+  .whatsapp-btn:hover {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .whatsapp-btn {
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px black, 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Optional: Ripple effect class (for advanced interaction) */
+.whatsapp-float.ripple-effect {
+  position: fixed;
+}
+
+/* Optional: Pulse animation for attention (add this class to whatsapp-float div if needed) */
+.whatsapp-float.pulse-animation .whatsapp-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Optional: Tooltip text on hover (for desktop) */
+.whatsapp-btn::before {
+  content: "Chat with us";
+  position: absolute;
+  right: 70px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10000;
+}
+
+.whatsapp-btn:hover::before {
+  opacity: 1;
+  visibility: visible;
+  right: 80px;
+}
+
+/* Hide tooltip on mobile/tablet (since there's no hover) */
+@media (max-width: 768px) {
+  .whatsapp-btn::before {
+    display: none;
+  }
+}
+
+/* Ensure Font Awesome is loaded (add to your HTML head) */
+/* 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+*/
+    </style>
+</head>
+<body class="light-mode">
+    <!-- WhatsApp Floating Button -->
+<div class="whatsapp-float">
+  <a href="https://wa.me/918918126008" target="_blank" class="whatsapp-btn">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+    <!-- Navigation consistent with brand identity + dark mode toggle integrated -->
+    <nav class="navbar-wrapper">
+        <div class="navbar-container">
+            <div class="navbar-inner">
+                <div class="logo-area">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="The Admission Solution">
+                </div>
+                <div class="desktop-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="index.html" class="nav-link">About</a>
+                    <a href="index.html" class="nav-link">Colleges</a>
+                    <a href="index.html" class="nav-link">Contact</a>
+                    <button id="darkModeBtn" class="dark-mode-toggle-btn" aria-label="Dark/Light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="auth-buttons" style="display: flex; gap: 0.6rem;">
+                        <button onclick="showLoginMessage()" class="btn-outline">Login</button>
+                        <button onclick="showRegisterMessage()" class="btn-primary">Register</button>
+                    </div>
+                </div>
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuBtn" class="mobile-toggle text-2xl"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mobile-nav hidden">
+            <div class="mobile-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="index.html" class="nav-link">About</a>
+                <a href="index.html" class="nav-link">Colleges</a>
+                <a href="index.html" class="nav-link">Contact</a>
+                <button id="mobileDarkBtn" class="dark-mode-toggle-btn" style="width: fit-content;"><i class="fas fa-moon"></i> Dark/Light</button>
+                <button onclick="showLoginMessage()" class="btn-outline">Login</button>
+                <button onclick="showRegisterMessage()" class="btn-primary">Register</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Terms of Service Main Content -->
+    <main class="pt-28 pb-16 px-4">
+        <div class="terms-container">
+            <div class="terms-header">
+                <h1 class="text-3xl md:text-4xl font-extrabold mb-2 tracking-tight">Terms of Service</h1>
+                <p class="text-lg opacity-95 font-medium">Effective Date: May 28, 2026</p>
+                <p class="mt-2 flex items-center gap-2"><i class="fas fa-gavel"></i> Please read these terms carefully before using our services.</p>
+            </div>
+            
+            <div class="terms-content">
+                <div class="section">
+                    <p><strong>Welcome to The Admission Solution</strong> ("Company", "we", "our", "us"). These Terms of Service ("Terms") govern your access to and use of our website, admission consultancy, counselling sessions, and related services (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms. If you disagree with any part, please do not use our Services.</p>
+                </div>
+
+                <div class="section">
+                    <h2>1. Eligibility & Account Registration <span class="badge-term">Student Agreement</span></h2>
+                    <ul>
+                        <li><i class="fas fa-user-check"></i> You must be at least 16 years of age or have parental/guardian consent to use our Services.</li>
+                        <li><i class="fas fa-id-card"></i> You agree to provide accurate, current, and complete information during registration and update it promptly.</li>
+                        <li><i class="fas fa-laptop"></i> You are responsible for maintaining confidentiality of your login credentials and for all activities under your account.</li>
+                        <li><i class="fas fa-bell"></i> We reserve the right to suspend or terminate accounts that violate these Terms.</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>2. Description of Services</h2>
+                    <p>The Admission Solution provides end-to-end admission guidance including college shortlisting, application assistance, document verification, career counselling, and scholarship advisory. We partner with educational institutions but do not guarantee admission to any specific college. All decisions regarding admission rests solely with the respective institution.</p>
+                    <div class="notice-block">
+                        <i class="fas fa-info-circle text-sky-700 mr-2"></i> <strong>Disclaimer:</strong> Our counselors provide expert advice based on past trends and data; however, final admission outcomes depend on institutional criteria, seat availability, and merit.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>3. User Responsibilities & Prohibited Conduct</h2>
+                    <ul>
+                        <li><i class="fas fa-check-double"></i> You will provide genuine academic and personal information for admission processing.</li>
+                        <li><i class="fas fa-ban"></i> You shall not misuse our platform to submit fraudulent applications, forge documents, or harass counselors.</li>
+                        <li><i class="fas fa-code"></i> You agree not to reverse engineer, scrape, or disrupt our website's functionality.</li>
+                        <li><i class="fas fa-envelope"></i> You will maintain professional communication with our support team and partner colleges.</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>4. Fees, Payments & Refund Policy</h2>
+                    <ul>
+                        <li><i class="fas fa-rupee-sign"></i> Certain consultation packages, premium services, or document processing may involve fees displayed on our platform.</li>
+                        <li><i class="fas fa-receipt"></i> All fees are non-refundable unless explicitly stated in a separate written agreement or as mandated by consumer laws.</li>
+                        <li><i class="fas fa-clock"></i> If we are unable to deliver a paid service due to our fault, we will provide a pro-rata refund or credit at our discretion.</li>
+                        <li><i class="fas fa-credit-card"></i> Payment gateways are secured via third-party processors; you agree to their terms as well.</li>
+                    </ul>
+                </div>
+
+                <div class="section">
+                    <h2>5. Intellectual Property Rights</h2>
+                    <p>All content on this website – including text, graphics, logos, icons, images, data compilations, and software – is the property of The Admission Solution or its content suppliers and protected by Indian and international copyright laws. You may not reproduce, distribute, or create derivative works without explicit written permission.</p>
+                </div>
+
+                <div class="section">
+                    <h2>6. Third-Party Links & External Resources</h2>
+                    <p>Our Services may contain links to third-party websites (colleges, scholarship portals, etc.). We are not responsible for the content, accuracy, or privacy practices of such external sites. Accessing third-party links is at your own risk, and we recommend reviewing their terms.</p>
+                </div>
+
+                <div class="section">
+                    <h2>7. Limitation of Liability & Disclaimer of Warranties</h2>
+                    <ul>
+                        <li><i class="fas fa-exclamation-triangle"></i> The Services are provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind.</li>
+                        <li><i class="fas fa-chalkboard-user"></i> We do not warrant that admission outcomes, college responses, or career results will meet your expectations.</li>
+                        <li><i class="fas fa-balance-scale"></i> To the maximum extent permitted by law, The Admission Solution shall not be liable for any indirect, incidental, or consequential damages arising from use of our Services.</li>
+                        <li><i class="fas fa-hand-holding-heart"></i> Our total liability for any claim relating to the Services is limited to the amount you paid us in the preceding 3 months.</li>
+                    </ul>
+                    <div class="notice-block bg-amber-50 border-l-amber-500">
+                        <i class="fas fa-shield-alt text-amber-700"></i> Nothing in these Terms excludes liability for fraud, death, or personal injury caused by negligence where applicable by law.
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>8. Indemnification</h2>
+                    <p>You agree to indemnify, defend, and hold harmless The Admission Solution and its employees, directors, and partners from any claims, damages, losses, liabilities, costs, or expenses (including reasonable attorney fees) arising from: (a) your violation of these Terms; (b) your misuse of the Services; (c) infringement of any third-party rights.</p>
+                </div>
+
+                <div class="section">
+                    <h2>9. Termination & Suspension</h2>
+                    <p>We may suspend or terminate your access to the Services at any time, with or without cause, including for violation of these Terms. Upon termination, your right to use the Services ceases immediately. Provisions that by their nature should survive termination (e.g., intellectual property, liability limits) will remain in effect.</p>
+                </div>
+
+                <div class="section">
+                    <h2>10. Governing Law & Dispute Resolution</h2>
+                    <p>These Terms shall be governed by and construed in accordance with the laws of India, without regard to conflict of law principles. Any dispute arising out of or relating to these Terms or the Services shall be subject to the exclusive jurisdiction of the courts located in <strong>Kolkata, West Bengal</strong>. Both parties agree to attempt informal resolution before initiating legal proceedings.</p>
+                </div>
+
+                <div class="section">
+                    <h2>11. Modifications to Terms</h2>
+                    <p>We reserve the right to update or modify these Terms at any time. Changes will be effective immediately upon posting on this page, with the "Effective Date" updated. Your continued use of the Services after any changes constitutes acceptance of the revised Terms.</p>
+                </div>
+
+                <div class="section">
+                    <h2>12. Contact Information</h2>
+                    <div class="notice-block" style="background:#f1f5f9;">
+                        <p><i class="fas fa-envelope-open-text"></i> <strong>For legal or service inquiries:</strong></p>
+                        <p><i class="fas fa-building"></i> The Admission Solution, Barasat, Kolkata - 700124, West Bengal, India</p>
+                        <p><i class="fas fa-phone-alt"></i> +91 8918126008 | <i class="fas fa-envelope"></i> ashishmandal47200@gmail.com</p>
+                        <p class="text-sm text-slate-500 mt-2">We aim to respond to formal notices within 7 business days.</p>
+                    </div>
+                </div>
+
+                <div class="section text-center pt-4 border-t border-gray-100">
+                    <p class="text-gray-500 text-sm">By continuing to use our website and services, you acknowledge that you have read, understood, and agreed to these Terms of Service.</p>
+                    <button onclick="window.scrollTo({top:0,behavior:'smooth'});" class="mt-5 px-6 py-2 bg-gradient-to-r from-[#1e4a6e] to-[#2c7da0] text-white rounded-xl hover:shadow-lg transition inline-flex items-center gap-2">
+                        <i class="fas fa-arrow-up"></i> Back to Top
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section (fully responsive) -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://www.theadmissionsolution.in/wp-content/uploads/2025/06/admission-solution-logo.png" width="130" alt="Logo">
+                    <p class="footer-text">Trusted admission partner for students across West Bengal. Transparency, integrity, and student-first approach.</p>
+                </div>
+                 <div class="footer-links">
+                    <h4 class="footer-heading">Top Exams</h4>
+                   <ul class="footer-list">
+                        <li><a href="https://jeemain.nta.nic.in/" class="footer-link">JEE Mains 2026</a></li>
+                        <li><a href="https://cgat.gov.in/" class="footer-link">CAT 2026</a></li>
+                        <li><a href="https://neet.nta.nic.in/" class="footer-link">NEET 2026</a></li>
+                        <li><a href="https://gate2026.iitg.ac.in/" class="footer-link">GATE 2026</a></li>
+                        <li><a href="https://wbjeeb.nic.in/wbjee/" class="footer-link">WBJEE 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">JEXPO 2026</a></li>
+                        <li><a href="https://webscte.co.in/" class="footer-link">VOCLATE 2026</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-list">
+                        <li><a href="Help_Center.html" class="footer-link">Help Center</a></li>
+                        <li><a href="Privacy_Policy.html" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="Terms _of _Service.html" class="footer-link">Terms of Service</a></li>
+                        <li><a href="FAQs.html" class="footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4 class="footer-heading">Services</h4>
+                    <ul class="footer-list">
+                        <li class="footer-list-item">Admission Guidance</li>
+                        <li class="footer-list-item">College Selection</li>
+                        <li class="footer-list-item">Career Counseling</li>
+                        <li class="footer-list-item">Visa Assistance</li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4 class="footer-heading">Connect</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2026 The Admission Solution — All rights reserved. Empowering education journeys.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark / Light mode functionality
+        const darkModeBtn = document.getElementById('darkModeBtn');
+        const mobileDarkBtn = document.getElementById('mobileDarkBtn');
+        
+        function setTheme(theme) {
+            if (theme === 'dark') {
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                if(darkModeBtn) darkModeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                if(mobileDarkBtn) mobileDarkBtn.innerHTML = '<i class="fas fa-sun"></i> Dark/Light';
+            } else {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light');
+                if(darkModeBtn) darkModeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+                if(mobileDarkBtn) mobileDarkBtn.innerHTML = '<i class="fas fa-moon"></i> Dark/Light';
+            }
+        }
+        
+        function toggleDarkMode() {
+            if (document.body.classList.contains('dark-mode')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        }
+        
+        if (darkModeBtn) darkModeBtn.addEventListener('click', toggleDarkMode);
+        if (mobileDarkBtn) mobileDarkBtn.addEventListener('click', toggleDarkMode);
+        
+        // Load saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            setTheme('dark');
+        } else if (savedTheme === 'light') {
+            setTheme('light');
+        } else {
+            // Check system preference
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                setTheme('dark');
+            } else {
+                setTheme('light');
+            }
+        }
+        
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuDiv = document.getElementById('mobileMenu');
+        if(mobileBtn && mobileMenuDiv) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenuDiv.classList.toggle('hidden');
+            });
+        }
+        
+        // Simple placeholder messages for auth buttons (demo)
+        window.showLoginMessage = function() {
+            alert("🔐 Login portal is under development. This is the Terms of Service page for The Admission Solution.");
+        };
+        window.showRegisterMessage = function() {
+            alert("📝 Registration will be available soon. Thank you for your interest!");
+        };
+        
+        // Smooth scroll for footer/nav links with #
+        document.querySelectorAll('.footer-link, .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if(href === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+        
+        const homeLinks = document.querySelectorAll('a[href="#"]');
+        homeLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+    <script src="preloader.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>
